@@ -776,7 +776,7 @@ async function connectDB(){const sync=$('#sync');const set=(cls,t)=>{sync.classN
 const FS_BASE='https://firestore.googleapis.com/v1/projects/vigima-75194/databases/default/documents';
 const FS_URL=FS_BASE+'/notificacoes';
 // Chave pública da Web do projeto Firebase (Configurações do projeto > Geral). Usada só para o login do relatório.
-const FB_API_KEY='';
+const FB_API_KEY='AIzaSyCqsdvdxfvyY2JFlZhjmIn3nJKkkq7iTWw';
 const FS_KEYS=['t','mc','b','d','s','sy','fx','dur','foco','vac','exa','at','src'];
 const fsEnc=v=>typeof v==='string'?{stringValue:v}:Array.isArray(v)?{arrayValue:{values:v.map(fsEnc)}}:{integerValue:String(Math.round(+v||0))};
 const fsDec=f=>f==null?null:'stringValue'in f?f.stringValue:'integerValue'in f?+f.integerValue:'doubleValue'in f?+f.doubleValue:'arrayValue'in f?(f.arrayValue.values||[]).map(fsDec):null;
