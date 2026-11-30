@@ -1,0 +1,60 @@
+# VigiMA – Vigilância no Maranhão
+
+Painel de vigilância epidemiológica colaborativa, desenvolvido como trabalho de Biotecnologia Preta. Qualquer pessoa notifica sintomas e o mapa do Maranhão mostra, quase em tempo real, onde os casos se concentram.
+
+**Autores:** [nomes do grupo] · **Disciplina:** [disciplina] · **Data:** [data]
+
+## O que o projeto faz
+
+- **Painel:** mapa de calor dos 217 municípios (e das 5 mesorregiões), números-chave, tendência, ranking e ocorrências recentes. Filtros por doença e por período (7, 14 ou 30 dias).
+- **Notificar:** formulário de menos de 1 minuto, sem dados pessoais. Mostra uma triagem educativa com a afinidade a cada doença e pede a gravidade (leve, moderada ou grave).
+- **Guia:** sintomas e cuidados de gripe, COVID-19, dengue, zika e chikungunya.
+- **Análise:** perfil por doença e exportação dos dados em CSV (formato usado pelo `eda_turma.py`).
+
+## Como o risco é calculado
+
+Cada caso vale 1 ponto (leve), 2 (moderado) ou 3 (grave), com mais peso para os dias recentes. A soma vira um de seis níveis, com limites em 3, 7, 12 e 20 pontos:
+
+**Sem casos → Baixo → Moderado → Atenção → Alto → Alerta**
+
+Quando um município chega ao nível Alerta, o painel mostra um aviso na tela. Ao tocar no município, é possível ver os bairros, as doenças e as últimas notificações.
+
+O fluxo completo está em [`docs/fluxograma.md`](docs/fluxograma.md).
+
+## Como executar
+
+O app é uma página estática (`index.html`) que carrega `ma-municipios.json`. Por isso, ele precisa ser aberto por um servidor, e não com duplo clique no arquivo.
+
+**GitHub Pages:** em *Settings → Pages*, escolha a branch `main` e a pasta `/ (root)`. O endereço será `https://rykosus.github.io/Trabalho-biotecnologia/`.
+
+**Localmente:**
+
+```bash
+python -m http.server 8000
+# abra http://localhost:8000
+```
+
+## Sobre os dados
+
+- Os casos de demonstração são **fictícios**, criados para treinar a vigilância.
+- As notificações feitas por você ficam no navegador do seu aparelho (`localStorage`). A base compartilhada da turma, com atualização ao vivo, só funciona quando a página roda dentro do Claude. Fora dele, o painel mostra "Dados neste aparelho".
+- A triagem é educativa e **não é diagnóstico**. Na dúvida, procure uma unidade de saúde.
+- Só São Luís tem bairros reais, em posição aproximada. Nos demais municípios, os territórios são zonas ilustrativas (Centro, Norte, Sul, Leste e Oeste).
+
+## Estrutura do repositório
+
+```
+├── index.html               # aplicativo (HTML, CSS e JavaScript em um arquivo)
+├── ma-municipios.json       # contornos dos municípios do Maranhão
+├── README.md
+└── docs/
+    ├── fluxograma.md        # fluxograma do projeto (Mermaid)
+    ├── roteiro-apresentacao.md
+    └── slides.md            # conteúdo dos 14 slides
+```
+
+Coloque na pasta `docs/` o arquivo dos slides (PDF ou PowerPoint), se for entregá-lo junto.
+
+## Créditos
+
+Malha de municípios e mesorregiões: IBGE.
