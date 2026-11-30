@@ -48,6 +48,7 @@ python -m http.server 8000
 ```
 ├── index.html               # aplicativo (HTML, CSS e JavaScript em um arquivo)
 ├── ma-municipios.json       # contornos dos municípios do Maranhão
+├── icones/                  # ícone do site (silhueta do Maranhão)
 ├── README.md
 └── docs/
     ├── fluxograma.md        # fluxograma do projeto (Mermaid)
