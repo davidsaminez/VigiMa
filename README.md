@@ -40,7 +40,6 @@ python -m http.server 8000
 
 - O painel mostra **apenas as notificações feitas pelos usuários**. Não há casos fictícios.
 - As notificações vão para uma base compartilhada no Firebase (Firestore, projeto `vigima-75194`, banco `default`), e todos os visitantes veem os mesmos dados. O painel se atualiza a cada 15 segundos. As regras de segurança estão em `firestore.rules`: qualquer pessoa pode ler e adicionar notificações, mas ninguém pode alterar nem apagar.
-- Se a base estiver fora do ar, o painel mostra "Dados neste aparelho" e as notificações ficam salvas só no navegador (`localStorage`).
 - A triagem é educativa e **não é diagnóstico**. Na dúvida, procure uma unidade de saúde.
 - Só São Luís tem bairros reais, em posição aproximada. Nos demais municípios, os territórios são zonas ilustrativas (Centro, Norte, Sul, Leste e Oeste).
 
@@ -64,4 +63,4 @@ Malha de municípios e mesorregiões: IBGE.
 
 ## Privacidade (LGPD)
 
-Nome e data de nascimento ficam na coleção `pessoais`, separada das notificações públicas. As regras em `firestore.rules` só deixam a conta da equipe ler essa coleção. O painel público mostra apenas dados anônimos. O login do relatório usa o Firebase Authentication (e-mail e senha); a chave da Web fica em `FB_API_KEY`, no `index.html`.
+Nome e data de nascimento ficam na coleção `pessoais`, separada das notificações públicas. As regras em `firestore.rules` só deixam a conta da equipe ler ou apagar dados; qualquer outro login recebe "Acesso não autorizado". O e-mail da equipe não fica no repositório: troque `EMAIL_DA_EQUIPE` ao publicar as regras no console. Se o banco estiver fora do ar, o formulário não envia e nada fica salvo no navegador. A planilha baixada neutraliza fórmulas (células que começam com `=`, `+`, `-` ou `@`). O painel público mostra apenas dados anônimos. O login do relatório usa o Firebase Authentication (e-mail e senha); a chave da Web fica em `FB_API_KEY`, no `index.html`.

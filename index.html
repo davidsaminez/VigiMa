@@ -5,45 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VigiMA – Vigilância no Maranhão</title>
 <script>try{var t=localStorage.getItem('vigima.theme');if(t=='"light"'||t=='"dark"')document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <style>
-/* VOICE: sala de situação epidemiológica, clínica e direta, urgente sem alarmismo
-   IDEA: o painel de vigilância de uma secretaria de saúde, com o mapa de calor do estado
-   PICTURE: mapa real dos 217 municípios, frio (azul) a quente (vermelho); clique abre os bairros
-   COLOUR + TYPE: noite azul-petróleo no mapa, escala azul→ciano→amarelo→laranja→vermelho; IBM Plex Sans e Condensed
-   LAYOUT: abas, filtros, números-chave, mapa grande e coluna lateral; empilha no celular com abas embaixo */
-:root{--bg:#eef2f6;--panel:#fff;--ink:#122033;--mut:#56677c;--bd:#d5dde7;--soft:#e7edf4;--acc:#0b63c5;--onacc:#fff;--al:#c8102e;--ok:#11804a;--sh:0 1px 2px rgba(10,20,40,.06)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0f17;--panel:#111825;--ink:#e6edf6;--mut:#97a6ba;--bd:#223044;--soft:#182235;--acc:#4cb4ff;--onacc:#04111f;--al:#ff4d5e;--ok:#3ddc84;--sh:none;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0a0f17;--panel:#111825;--ink:#e6edf6;--mut:#97a6ba;--bd:#223044;--soft:#182235;--acc:#4cb4ff;--onacc:#04111f;--al:#ff4d5e;--ok:#3ddc84;--sh:none;color-scheme:dark}
+:root{--bg:#f4f2ec;--panel:#fffdf8;--ink:#1d2127;--mut:#5c636e;--bd:#d8d2c4;--soft:#ebe7dc;--acc:#1f4e79;--onacc:#fff;--al:#b3261e;--ok:#2e7d32;--sh:none;--l0:#e4dfd2;--mapbg:#efebe1;--mapln:#fffdf8;--maplbl:#1d2127;--maplbls:#fffdf8;--mapmeso:#56606d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15181d;--panel:#1c2027;--ink:#e9e6df;--mut:#a3a9b2;--bd:#30363f;--soft:#252a32;--acc:#8db7e6;--onacc:#0c1520;--al:#ee6e61;--ok:#71c375;--sh:none;--l0:#29303a;--mapbg:#171b21;--mapln:#15181d;--maplbl:#eef0f3;--maplbls:#15181d;--mapmeso:#9aa6b6;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#15181d;--panel:#1c2027;--ink:#e9e6df;--mut:#a3a9b2;--bd:#30363f;--soft:#252a32;--acc:#8db7e6;--onacc:#0c1520;--al:#ee6e61;--ok:#71c375;--sh:none;--l0:#29303a;--mapbg:#171b21;--mapln:#15181d;--maplbl:#eef0f3;--maplbls:#15181d;--mapmeso:#9aa6b6;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;line-height:1.08;margin:0 0 .4rem;text-wrap:balance}
-h1{font-size:clamp(1.7rem,4vw,2.5rem)}h2{font-size:clamp(1.35rem,3vw,1.75rem)}h3{font-size:1.1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;letter-spacing:-.005em;margin:0 0 .4rem;text-wrap:balance}
+h1{font-size:clamp(1.65rem,3.6vw,2.3rem)}h2{font-size:clamp(1.35rem,3vw,1.75rem)}h3{font-size:1.1rem}
 a{color:var(--acc)}
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1280px;margin:0 auto;padding:0 max(2.5vw,14px)}
 /* topo */
-.top{position:sticky;top:0;z-index:20;background:#0b1422;color:#e6edf6;border-bottom:1px solid #1f2c40}
+.top{position:sticky;top:0;z-index:20;background:var(--panel);color:var(--ink);border-bottom:1px solid var(--bd)}
+.top::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#1f4e79 0 16%,#c8102e 16% 44%,#f4f2ec 44% 72%,#1d2127 72%)}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:58px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
 .brand svg{flex:none}
-.brand b{font:700 1.35rem "IBM Plex Sans Condensed",sans-serif}
-.brand small{display:block;font-size:.74rem;color:#97a6ba;line-height:1.2}
+.brand b{font:700 1.4rem/1 "Source Serif 4",Georgia,serif;letter-spacing:-.01em}
+.brand small{display:block;font-size:.78rem;color:var(--mut);line-height:1.2;margin-top:2px}
 .tabs{display:flex;gap:4px;margin-left:auto}
-.tabs a{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:8px;text-decoration:none;color:#b8c5d6;font-weight:500;min-height:44px}
-.tabs a:hover{background:#16233a;color:#fff}
-.tabs a[aria-current=page]{background:#1b3150;color:#fff}
-.tabs svg{width:18px;height:18px;flex:none}
-.themeb{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:44px;min-height:44px;padding:0 10px;border:1px solid #2a3a52;border-radius:9px;background:none;color:#b8c5d6;cursor:pointer;font-size:.85rem;font-weight:500}
-.themeb:hover{background:#16233a;color:#fff}
+.tabs a{display:flex;align-items:center;gap:7px;padding:8px 12px;text-decoration:none;color:var(--mut);font-weight:600;min-height:44px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:#c8102e}
+.tabs svg{width:17px;height:17px;flex:none;opacity:.8}
+.themeb{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:44px;min-height:40px;padding:0 10px;border:1px solid var(--bd);border-radius:4px;background:none;color:var(--mut);cursor:pointer;font-size:.85rem;font-weight:600}
+.themeb:hover{color:var(--ink);border-color:var(--mut)}
 .themeb svg{width:18px;height:18px}
 .themeb .tl{display:none}
 @media(min-width:1000px){.themeb .tl{display:inline}}
 @media(max-width:760px){
  .themeb{margin-left:auto}
- .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:#0b1422;border-top:1px solid #1f2c40;justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:30}
- .tabs a{flex-direction:column;gap:2px;font-size:.72rem;padding:6px 4px;flex:1;justify-content:center}
+ .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--panel);border-top:1px solid var(--bd);justify-content:space-around;padding:2px 2px calc(2px + env(safe-area-inset-bottom,0px));z-index:30}
+ .tabs a{flex-direction:column;gap:2px;font-size:.7rem;padding:6px 2px;flex:1;justify-content:center;border-bottom:0;border-top:2px solid transparent;margin:0}
+ .tabs a[aria-current=page]{border-top-color:#c8102e}
  body{padding-bottom:76px}
  .brand small{display:none}
 }
@@ -73,18 +70,18 @@ textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
 @media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;box-shadow:var(--sh)}
-.kpi b{display:block;font:700 clamp(1.5rem,3.4vw,2.1rem)/1.1 "IBM Plex Sans Condensed",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi b{display:block;font:700 clamp(1.5rem,3.4vw,2.1rem)/1.1 "Source Sans 3",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi span{font-size:.86rem;color:var(--mut)}
 .kpi.hot{background:#7f1020;border-color:#a3162b;color:#fff}.kpi.hot span{color:#ffd5da}
 /* painel principal */
 .dash{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start}
 @media(max-width:980px){.dash{grid-template-columns:minmax(0,1fr)}}
 .side{display:grid;gap:14px}
-.mapcard{position:relative;background:radial-gradient(120% 90% at 50% 30%,#0f1b2e 0%,#070b12 70%);border:1px solid #1c2a3f;border-radius:14px;overflow:hidden;color:#e6edf6}
+.mapcard{position:relative;background:var(--mapbg);border:1px solid var(--bd);border-radius:6px;overflow:hidden;color:var(--ink)}
 .mapcard svg{display:block;width:100%;height:min(78vh,720px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .mapcard svg:active{cursor:grabbing}
 @media(max-width:760px){.mapcard svg{height:62vh;min-height:380px}}
-.mhint{position:absolute;left:12px;top:10px;font-size:.78rem;color:#8fa3bd;pointer-events:none;max-width:min(60%,300px);background:rgba(7,11,18,.7);padding:4px 8px;border-radius:7px;transition:opacity .6s}
+.mhint{position:absolute;left:12px;top:10px;font-size:.8rem;color:var(--mut);pointer-events:none;max-width:min(60%,300px);background:color-mix(in srgb,var(--panel) 85%,transparent);padding:4px 8px;border-radius:4px;transition:opacity .6s}
 .mhint.gone{opacity:0}
 .stackm{display:flex;flex-direction:column}
 @media(max-width:760px){
@@ -94,24 +91,24 @@ textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace}
  .seg{flex-wrap:nowrap}.seg button{white-space:nowrap}
  .search{width:200px}
  .head .lead{margin-bottom:4px}
- .legend .ramp i{width:22px}
+ .legend .ramp i{width:30px;height:9px;border-radius:1px;outline:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
 }
 .zbtns{position:absolute;right:10px;top:10px;display:grid;gap:6px}
-.zbtns button{width:44px;height:44px;border-radius:10px;border:1px solid #2a3b55;background:rgba(14,24,40,.88);color:#e6edf6;font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
-.zbtns button:hover{background:#1b2b45}
-.legend{position:absolute;left:10px;bottom:10px;background:rgba(8,13,22,.82);border:1px solid #22324a;border-radius:10px;padding:8px 10px;font-size:.78rem;color:#c9d5e4}
+.zbtns button{width:40px;height:40px;border-radius:4px;border:1px solid var(--bd);background:var(--panel);color:var(--ink);font-size:1.2rem;cursor:pointer;display:grid;place-items:center}
+.zbtns button:hover{background:var(--soft)}
+.legend{position:absolute;left:10px;bottom:10px;background:var(--panel);border:1px solid var(--bd);border-radius:4px;padding:8px 10px;font-size:.78rem;color:var(--ink)}
 .legend .ramp{display:flex;gap:3px;margin:4px 0 2px}
 .legend .ramp i{width:30px;height:9px;border-radius:2px}
-.legend .ends{display:flex;justify-content:space-between;color:#8fa3bd}
-.tip{position:absolute;pointer-events:none;background:rgba(6,10,18,.95);border:1px solid #2b3d58;border-radius:9px;padding:8px 10px;font-size:.84rem;line-height:1.35;color:#e6edf6;display:none;z-index:4;max-width:240px}
+.legend .ends{display:flex;justify-content:space-between;color:var(--mut)}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--bd);border-radius:4px;padding:8px 10px;font-size:.85rem;line-height:1.35;color:var(--ink);display:none;z-index:4;max-width:240px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .tip b{font-size:.95rem}
-.mun{stroke:#0a1220;stroke-width:.55;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .5s}
-.mun:hover{stroke:#fff;stroke-width:1.4}
-.mun.sel{stroke:#fff;stroke-width:2.2}
-.meso-l{fill:none;stroke:#9fc3ff;stroke-opacity:.55;stroke-width:1.4;vector-effect:non-scaling-stroke;pointer-events:none}
-.state-l{fill:none;stroke:#6fb1ff;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
-.lbl{fill:#f1f5fb;paint-order:stroke;stroke:#05080e;stroke-opacity:.85;stroke-linejoin:round;pointer-events:none;font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600}
-.lbl.meso{fill:#cfe0f5;fill-opacity:.75;font-weight:700}
+.mun{stroke:var(--mapln);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .5s}
+.mun:hover{stroke:var(--ink);stroke-width:1.3}
+.mun.sel{stroke:var(--ink);stroke-width:2.2}
+.meso-l{fill:none;stroke:var(--mapmeso);stroke-opacity:.7;stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}
+.state-l{fill:none;stroke:var(--mapmeso);stroke-width:1.6;vector-effect:non-scaling-stroke;pointer-events:none}
+.lbl{fill:var(--maplbl);paint-order:stroke;stroke:var(--maplbls);stroke-opacity:.9;stroke-linejoin:round;pointer-events:none;font-family:"Source Sans 3",sans-serif;font-weight:600}
+.lbl.meso{fill:var(--maplbl);fill-opacity:.6;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pl 1.8s ease-out infinite;pointer-events:none}
 @keyframes pl{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
 .flash{animation:fl 1.2s ease-out 2}
@@ -146,9 +143,9 @@ textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace}
 .cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
 .cgrid .mapcard svg{height:min(64vh,600px)}
 @media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}.cgrid .mapcard svg{height:52vh;min-height:320px}.modal{padding:0}.sheet{border-radius:0;max-height:100vh;height:100%;padding:12px}}
-.bai{stroke:#08101c;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .4s}
-.bai:hover{stroke:#fff;stroke-width:1.6}
-.bai.sel{stroke:#fff;stroke-width:2.6}
+.bai{stroke:var(--mapln);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .4s}
+.bai:hover{stroke:var(--ink);stroke-width:1.6}
+.bai.sel{stroke:var(--ink);stroke-width:2.6}
 .ckpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .ckpis .kpi b{font-size:1.6rem}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -229,6 +226,51 @@ footer{padding:20px 0 30px;color:var(--mut);font-size:.86rem;border-top:1px soli
  .rel-print-h{display:block}
  .view{padding-top:0}
 }
+/* aparência geral: boletim impresso, menos "painel" */
+.card{border-radius:6px;box-shadow:none;padding:18px}
+.card h3{font-size:1.08rem;padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid var(--bd)}
+.lead{font-size:1.02rem}
+.head h1{margin-bottom:.2rem}
+.btn{border-radius:4px;font-weight:700}
+.btn:hover{filter:none;background:color-mix(in srgb,var(--acc) 88%,#000)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.danger:hover{background:color-mix(in srgb,var(--al) 85%,#000)}
+.seg{border-radius:4px;padding:2px;gap:0}
+.seg button{border-radius:3px;font-weight:600;min-height:36px;padding:6px 11px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+select,input[type=text],input[type=search],input[type=number],input[type=date],input[type=email],input[type=password],textarea{border-radius:4px}
+.sync{border-radius:4px;font-size:.82rem}
+.chips span{border-radius:4px;min-height:40px;padding:6px 12px}
+.stepper button,.x{border-radius:4px}
+.kpis{gap:0;background:var(--panel);border:1px solid var(--bd);border-radius:6px}
+.kpi{border:0;border-radius:0;background:none;box-shadow:none;padding:12px 16px}
+.kpi+.kpi{border-left:1px solid var(--bd)}
+@media(max-width:860px){.kpi:nth-child(3){border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--bd)}}
+.kpi b{font-family:"Source Serif 4",Georgia,serif;font-weight:700}
+.kpi.hot{background:none;border-color:var(--bd);color:var(--al)}.kpi.hot span{color:var(--al)}
+.rowb{border-radius:3px}
+.rowb .bar{height:10px;border-radius:1px}.rowb .bar i{border-radius:1px}
+.badge{border-radius:3px}
+.sheet{border-radius:6px}
+.toast{border-radius:4px}
+details.more{border-radius:4px}
+.alertbox{border-radius:4px}
+.tag{border-radius:3px}
+/* ficha */
+.ficha{padding:0;overflow:hidden}
+.ficha-h{margin:0;padding:10px 18px;background:var(--soft);border-bottom:1px solid var(--bd);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.ficha fieldset{border:0;border-bottom:1px solid var(--bd);margin:0;padding:14px 18px 18px;min-width:0}
+.ficha legend{float:left;width:100%;padding:0;margin:0 0 4px;font:700 1.05rem "Source Serif 4",Georgia,serif;display:flex;align-items:baseline;gap:8px}
+.ficha legend+*{clear:both}
+.ficha legend span{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border:1.5px solid currentColor;border-radius:50%;font:700 .78rem "Source Sans 3",sans-serif}
+.ficha legend small{font:400 .85rem "Source Sans 3",sans-serif;color:var(--mut)}
+.ficha .fl{font-size:.95rem;margin:12px 0 6px}
+.ficha .consent,.ficha .err{margin-left:18px;margin-right:18px}
+.ficha>.btn{margin:4px 18px 18px}
+.priv{display:block;margin:10px 0 0;font-size:.86rem;color:var(--mut)}
+/* rodapé */
+footer{margin-top:24px;background:var(--panel)}
+.foot p{margin:0 0 6px;max-width:90ch}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -237,8 +279,8 @@ footer{padding:20px 0 30px;color:var(--mut);font-size:.86rem;border-top:1px soli
 <header class="top">
  <div class="wrap">
   <a class="brand" href="#painel" aria-label="VigiMA, início">
-   <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#3b82f6" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#f59e0b" stroke-width="2"/><circle cx="17" cy="17" r="3.5" fill="#ef233c"/></svg>
-   <span><b>VigiMA</b><small>Vigilância rápida de surtos no Maranhão</small></span>
+   <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="3" fill="#1f4e79"/><path d="M15 6.5l2.2 5.6 6 .4-4.6 3.8 1.5 5.8L15 18.9l-5.1 3.2 1.5-5.8-4.6-3.8 6-.4z" fill="#fff"/></svg>
+   <span><b>VigiMA</b><small>Notificação de sintomas · Maranhão</small></span>
   </a>
   <nav class="tabs" aria-label="Seções">
    <a href="#painel" data-v="painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Painel</a>
@@ -279,8 +321,8 @@ footer{padding:20px 0 30px;color:var(--mut);font-size:.86rem;border-top:1px soli
   </div>
   <div class="side">
    <div class="card"><h3>Mesorregiões</h3><div class="rows" id="mesoRows"></div></div>
-   <div class="card"><h3>Municípios que pedem ação</h3><div class="rows" id="topRows"></div></div>
-   <div class="card"><h3>Ocorrências recentes</h3><ul class="feed" id="feed"></ul></div>
+   <div class="card"><h3>Municípios com mais casos</h3><div class="rows" id="topRows"></div></div>
+   <div class="card"><h3>Últimas notificações</h3><ul class="feed" id="feed"></ul></div>
   </div>
  </div>
  </div>
@@ -293,19 +335,25 @@ footer{padding:20px 0 30px;color:var(--mut);font-size:.86rem;border-top:1px soli
 <!-- NOTIFICAR -->
 <section class="view wrap" id="v-notificar" aria-labelledby="h-not">
  <h1 id="h-not">Notificar caso suspeito</h1>
- <p class="lead">Leva menos de 1 minuto e nenhum dado pessoal é pedido. Ao enviar, o mapa do município e do bairro é atualizado na hora.</p>
+ <p class="lead">Preencha a ficha com os dados de quem está com sintomas. Nome e data de nascimento ficam restritos à equipe; o restante entra no mapa público, sem identificação.</p>
  <div class="fgrid">
-  <form class="card" id="form" novalidate>
+  <form class="card ficha" id="form" novalidate>
+   <p class="ficha-h">Ficha de notificação</p>
+   <fieldset><legend><span>1</span> Identificação</legend>
    <div class="two">
-    <div><label class="fl" for="fNome" style="margin-top:0">Nome completo</label><input type="text" id="fNome" class="wide" autocomplete="name" maxlength="120" placeholder="Nome e sobrenome"></div>
-    <div><label class="fl" for="fNasc" style="margin-top:0">Data de nascimento</label><input type="date" id="fNasc" class="wide" min="1900-01-01"></div>
+    <div><label class="fl" for="fNome">Nome completo</label><input type="text" id="fNome" class="wide" autocomplete="name" maxlength="120" placeholder="Nome e sobrenome"></div>
+    <div><label class="fl" for="fNasc">Data de nascimento</label><input type="date" id="fNasc" class="wide" min="1900-01-01"></div>
    </div>
-   <p class="priv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Nome e data de nascimento <b>não aparecem no painel público</b>. Só a equipe responsável vê esses dados, no relatório protegido por senha.</span></p>
+    <p class="priv">Estes dois campos não aparecem no painel. Só a equipe responsável vê, no relatório com senha.</p>
+   </fieldset>
+   <fieldset><legend><span>2</span> Local</legend>
    <div class="two">
     <div><label class="fl" for="fMun">Município</label><input type="text" id="fMun" list="munList" autocomplete="off" placeholder="Digite e escolha na lista"></div>
     <div><label class="fl" for="fBai">Bairro ou zona</label><select id="fBai"></select></div>
    </div>
-   <span class="fl" id="lSy">Sintomas</span>
+   </fieldset>
+   <fieldset><legend><span>3</span> Sintomas</legend>
+   <span class="fl" id="lSy">Marque o que está sentindo</span>
    <div class="chips" id="cSy" role="group" aria-labelledby="lSy"></div>
    <span class="fl" id="lAl">Sinais de alerta</span>
    <div class="chips alarm" id="cAl" role="group" aria-labelledby="lAl"></div>
@@ -313,23 +361,26 @@ footer{padding:20px 0 30px;color:var(--mut);font-size:.86rem;border-top:1px soli
     <div><label class="fl" for="fDur">Há quantos dias?</label><div class="stepper"><button type="button" id="durM" aria-label="Menos um dia">−</button><input type="number" id="fDur" min="0" max="60" value="2" inputmode="numeric"><button type="button" id="durP" aria-label="Mais um dia">+</button></div></div>
     <div><label class="fl" for="fDis">Suspeita</label><select id="fDis" class="wide"></select></div>
    </div>
+   </fieldset>
+   <fieldset><legend><span>4</span> Gravidade e atendimento</legend>
    <span class="fl" id="lSv">Gravidade</span>
    <div class="chips" id="cSv" role="radiogroup" aria-labelledby="lSv"></div>
    <span class="fl" id="lAt">Procurou atendimento médico?</span>
    <div class="chips" id="cAt" role="radiogroup" aria-labelledby="lAt"></div>
-   <details class="more"><summary>Mais informações (opcional)</summary>
+   </fieldset>
+   <fieldset><legend><span>5</span> Outras informações <small>(opcional)</small></legend>
     <div class="two">
-     <div><label class="fl" for="fFoco">Foco de mosquito perto de casa?</label><select id="fFoco" class="wide"></select></div>
-     <div><label class="fl" for="fVac">Vacinação respiratória</label><select id="fVac" class="wide"></select></div>
-     <div><label class="fl" for="fExa">Exame confirmou?</label><select id="fExa" class="wide"></select></div>
-    </div>
-   </details>
+    <div><label class="fl" for="fFoco">Foco de mosquito perto de casa?</label><select id="fFoco" class="wide"></select></div>
+    <div><label class="fl" for="fVac">Vacinação respiratória</label><select id="fVac" class="wide"></select></div>
+    <div><label class="fl" for="fExa">Exame confirmou?</label><select id="fExa" class="wide"></select></div>
+   </div>
+   </fieldset>
    <label class="consent"><input type="checkbox" id="fOk"><span>Autorizo o uso destes dados pela equipe do VigiMA para vigilância epidemiológica e para o trabalho acadêmico.</span></label>
    <div class="err" id="fErr" role="alert"></div>
    <button class="btn" type="submit" style="margin-top:6px">Enviar notificação</button>
   </form>
   <div class="sticky">
-   <div class="card"><h3>Afinidade com cada quadro</h3><p class="small mut" style="margin:-4px 0 12px">Atualiza enquanto você marca os sintomas. Usa os pesos do motor de triagem do projeto (<code>triagem_regras.py</code>). É educativo, não é diagnóstico.</p><div class="aff" id="aff"></div></div>
+   <div class="card"><h3>Triagem educativa</h3><p class="small mut" style="margin:0 0 12px">Muda conforme os sintomas marcados. Usa os pesos do motor de triagem do projeto (<code>triagem_regras.py</code>). É educativo, não é diagnóstico.</p><div class="aff" id="aff"></div></div>
    <div id="fRes" aria-live="polite"></div>
   </div>
  </div>
@@ -390,7 +441,7 @@ footer{padding:20px 0 30px;color:var(--mut);font-size:.86rem;border-top:1px soli
   <div class="card"><h3>Como funciona</h3>
    <ul>
     <li><b>Mapa:</b> contornos oficiais dos 217 municípios (malha do IBGE) e das 5 mesorregiões do IBGE.</li>
-    <li><b>Cores:</b> azul e ciano indicam risco baixo; amarelo, laranja e vermelho indicam risco crescente.</li>
+    <li><b>Cores:</b> quanto mais escuro o tom (do areia ao vermelho), maior o risco. Cinza claro significa sem casos.</li>
     <li><b>Bairros:</b> São Luís usa bairros reais em posição aproximada; nos demais municípios o território é dividido em zonas (Centro, Norte, Sul, Leste e Oeste). A divisão é ilustrativa.</li>
     <li><b>Dados:</b> o painel mostra apenas as notificações feitas pelos usuários. Elas podem ser exportadas para o <code>eda_turma.py</code>.</li>
    </ul>
@@ -421,6 +472,7 @@ footer{padding:20px 0 30px;color:var(--mut);font-size:.86rem;border-top:1px soli
    <button class="btn ghost" type="button" id="rCsv">Baixar planilha (CSV)</button>
    <button class="btn ghost" type="button" id="rPrint">Imprimir ou salvar em PDF</button>
    <button class="btn ghost" type="button" id="rOut">Sair</button>
+   <button class="btn danger" type="button" id="rWipe">Apagar todos os dados</button>
   </div>
   <p class="small mut" id="rMsg" role="status"></p>
   <div class="kpis" id="rKpis"></div>
@@ -460,7 +512,11 @@ footer{padding:20px 0 30px;color:var(--mut);font-size:.86rem;border-top:1px soli
 
 <datalist id="munList"></datalist>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap">VigiMA, protótipo acadêmico do Projeto Cores da Biotecnologia (Biotecnologia Preta, UFMA). Dados informados pelos usuários. Malha municipal: IBGE. Não use para diagnóstico.</div></footer>
+<footer><div class="wrap foot">
+ <p><b>VigiMA</b> é um trabalho da disciplina Fundamentos de Química Orgânica e Biotecnologia (UFMA), no tema Biotecnologia Preta.</p>
+ <p>Equipe: David Saminez Ferreira, Isabelle Christine Alves da Silva, Nicolly Carvalho Cutrim e Ryckson Leonardo Barris Garcez.</p>
+ <p class="mut">Os dados são informados pelos próprios usuários e não passam por confirmação médica. Malha municipal: IBGE. Em caso de sinais de alerta, procure uma UPA ou ligue 192.</p>
+</div></footer>
 
 <script>
 {
@@ -481,10 +537,10 @@ const FX=['Menos de 18 anos','18 a 24 anos','25 a 34 anos','35 a 49 anos','50 an
 const FOCO=['Sim','Não','Não sei'],VAC=['Sim ambas','Apenas COVID-19','Apenas Gripe','Nenhuma'],EXA=['Não','Sim'],AT=['Não apenas repouso em casa','Sim posto de saúde UBS','Sim UPA ou pronto atendimento','Sim hospital ou internação'];
 const ATL=['Não, só repouso em casa','Sim, posto de saúde (UBS)','Sim, UPA ou pronto-atendimento','Sim, hospital ou internação'];
 const SEV=['Leve','Moderado','Grave'];
-const LV=[['Sem casos','#16243b'],['Baixo','#2563eb'],['Moderado','#0ea5b7'],['Atenção','#facc15'],['Alto','#fb8c1a'],['Alerta','#ef233c']];
+const LV=[['Sem casos','var(--l0)'],['Baixo','#f2d49b'],['Moderado','#e9a95a'],['Atenção','#dc7a3b'],['Alto','#bf4a2c'],['Alerta','#8e1b17']];
 const TH=[3,7,12,20];
 const lvl=(s,k=1)=>s<=0?0:s<=TH[0]*k?1:s<=TH[1]*k?2:s<=TH[2]*k?3:s<=TH[3]*k?4:5;
-const badge=l=>`<span class="badge" style="background:${LV[l][1]};color:${l===3||l===2?'#111':'#fff'}">${LV[l][0]}</span>`;
+const badge=l=>`<span class="badge" style="background:${LV[l][1]};color:${l===0?'var(--ink)':l<=3?'#1d2127':'#fff'}">${LV[l][0]}</span>`;
 const affinity=sy=>W.map(w=>{let t=0,g=0;for(const k in w){t+=w[k];if(sy.includes(+k))g+=w[k]}return Math.round(g/t*100)});
 
 /* ---------- bairros ---------- */
@@ -550,7 +606,7 @@ let Z;
 function buildMap(){const g=S.geo,svg=$('#map'),[x0,y0,x1,y1]=g.box,pad=18;
  const box={x:x0-pad,y:y0-pad,w:x1-x0+pad*2,h:y1-y0+pad*2};
  let h=`<defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
- h+=`<path class="state-l" d="${pathOf(g.state.map(dec),false)}" filter="url(#glow)" stroke-opacity=".9"/>`;
+ h+=`<path class="state-l" d="${pathOf(g.state.map(dec),false)}" stroke-opacity=".9"/>`;
  h+='<g id="munG">'+S.mun.map(m=>`<path class="mun" id="m${m.c}" data-c="${m.c}" fill-rule="evenodd" d="${pathOf(m.r.map(dec))}"/>`).join('')+'</g>';
  h+=`<g>${g.mesoLines.map(ls=>`<path class="meso-l" d="${pathOf(ls.map(dec),false)}"/>`).join('')}</g>`;
  h+=`<path class="state-l" d="${pathOf(g.state.map(dec),false)}"/>`;
@@ -577,9 +633,9 @@ function drawLabels(){const lg=$('#lblG');if(!lg)return;const k=+lg.dataset.k||1
  lg.innerHTML=h}
 
 function paintMap(flashCode){const A=S.A;
- for(const m of S.mun){const el=document.getElementById('m'+m.c);if(!el)continue;const l=S.view==='meso'?lvl(A.meso[m.m],12):lvl(A.mun[m.c]||0);el.setAttribute('fill',LV[l][1]);el.classList.toggle('sel',S.sel===m.c)}
+ for(const m of S.mun){const el=document.getElementById('m'+m.c);if(!el)continue;const l=S.view==='meso'?lvl(A.meso[m.m],12):lvl(A.mun[m.c]||0);el.style.fill=LV[l][1];el.classList.toggle('sel',S.sel===m.c)}
  const hot=S.mun.filter(m=>lvl(A.mun[m.c]||0)===5);
- $('#pulseG').innerHTML=hot.map(m=>`<circle class="pulse" cx="${m.x}" cy="${m.y}" r="9" fill="none" stroke="#ff4d5e" stroke-width="2.2"/>`).join('');
+ $('#pulseG').innerHTML=hot.map(m=>`<circle class="pulse" cx="${m.x}" cy="${m.y}" r="9" fill="none" stroke="#b3261e" stroke-width="2.2"/>`).join('');
  labelList=S.mun.filter(m=>(A.mun[m.c]||0)>0).sort((a,b)=>(A.mun[b.c]||0)-(A.mun[a.c]||0));
  if(S.sel&&!labelList.slice(0,8).includes(S.by[S.sel]))labelList.unshift(S.by[S.sel]);
  drawLabels();
@@ -621,7 +677,7 @@ function openCity(code,bai){const m=S.by[code];if(!m)return;S.sel=code;S.selB=ba
  const svg=$('#cmap'),bb=g.bb,pad=Math.max(bb[2]-bb[0],bb[3]-bb[1])*.06;
  const box={x:bb[0]-pad,y:bb[1]-pad,w:bb[2]-bb[0]+pad*2,h:bb[3]-bb[1]+pad*2};
  const fs=Math.max(box.w,box.h)/34;
- svg.innerHTML=`<path d="${pathOf(g.rings)}" fill="#0e1828" stroke="#38506f" stroke-width="1" vector-effect="non-scaling-stroke" fill-rule="evenodd"/><g id="baiG">${g.cells.map((c,i)=>c.length>2?`<path class="bai" id="b${i}" data-b="${i}" d="${pathOf([c])}"/>`:'').join('')}</g><path d="${pathOf([g.poly])}" fill="none" stroke="#7fb6ff" stroke-width="2" vector-effect="non-scaling-stroke" filter="url(#glow)"/><g id="cLbl"></g><g id="cPulse"></g>`;
+ svg.innerHTML=`<path d="${pathOf(g.rings)}" style="fill:var(--l0);stroke:var(--mapmeso)" stroke-width="1" vector-effect="non-scaling-stroke" fill-rule="evenodd"/><g id="baiG">${g.cells.map((c,i)=>c.length>2?`<path class="bai" id="b${i}" data-b="${i}" d="${pathOf([c])}"/>`:'').join('')}</g><path d="${pathOf([g.poly])}" fill="none" style="stroke:var(--mapmeso)" stroke-width="2" vector-effect="non-scaling-stroke"/><g id="cLbl"></g><g id="cPulse"></g>`;
  $('#city').hidden=false;document.body.style.overflow='hidden';
  if(!CZ){CZ=makeZoom(svg,box,(k,s)=>{S.cs=s;drawCityLabels()},el=>{const b=el&&el.dataset&&el.dataset.b;if(b!=null){S.selB=S.selB===+b?null:+b;renderCity()}});CZ.btn($('#cmapcard'));
   const tip=$('#ctip'),card=$('#cmapcard');svg.addEventListener('pointermove',e=>{const b=e.target.dataset&&e.target.dataset.b;if(e.pointerType!=='mouse'||e.buttons||b==null){tip.style.display='none';return}const m=S.by[S.sel],st=S.cityStats,r=card.getBoundingClientRect();tip.innerHTML=`<b>${esc(cityGeo(m).names[b])}</b><br>${st.n[b]} notificaç${st.n[b]===1?'ão':'ões'} · ${badge(lvl(st.v[b],.4))}`;tip.style.display='block';tip.style.left=Math.min(e.clientX-r.left+14,r.width-tip.offsetWidth-8)+'px';tip.style.top=Math.min(e.clientY-r.top+14,r.height-tip.offsetHeight-8)+'px'});svg.addEventListener('pointerleave',()=>tip.style.display='none')}
@@ -629,9 +685,9 @@ function openCity(code,bai){const m=S.by[code];if(!m)return;S.sel=code;S.selB=ba
  render();$('#cClose').focus()}
 function renderCity(){const m=S.by[S.sel],g=cityGeo(m),list=S.list.filter(c=>c.mc===m.c),nb=g.names.length;
  const v=Array(nb).fill(0),n=Array(nb).fill(0);for(const c of list){const b=Math.min(c.b,nb-1);v[b]+=c.s*wAge(c.t);n[b]++}S.cityStats={v,n};
- g.cells.forEach((c,i)=>{const el=document.getElementById('b'+i);if(el){el.setAttribute('fill',LV[lvl(v[i],.4)][1]);el.classList.toggle('sel',S.selB===i)}});
+ g.cells.forEach((c,i)=>{const el=document.getElementById('b'+i);if(el){el.style.fill=LV[lvl(v[i],.4)][1];el.classList.toggle('sel',S.selB===i)}});
  drawCityLabels();
- $('#cPulse').innerHTML=g.cents.map((c,i)=>lvl(v[i],.4)===5?`<circle class="pulse" cx="${c[0]}" cy="${c[1]}" r="${Math.max(g.bb[2]-g.bb[0],g.bb[3]-g.bb[1])/60}" fill="none" stroke="#ff4d5e" stroke-width="2" vector-effect="non-scaling-stroke"/>`:'').join('');
+ $('#cPulse').innerHTML=g.cents.map((c,i)=>lvl(v[i],.4)===5?`<circle class="pulse" cx="${c[0]}" cy="${c[1]}" r="${Math.max(g.bb[2]-g.bb[0],g.bb[3]-g.bb[1])/60}" fill="none" stroke="#b3261e" stroke-width="2" vector-effect="non-scaling-stroke"/>`:'').join('');
  const l=lvl(S.A.mun[m.c]||0);
  $('#cTitle').innerHTML=`${esc(m.n)} ${badge(l)}`;
  $('#cSub').textContent=`${S.geo.meso[m.m]}${m.u?' · microrregião '+m.u:''} · últimos ${S.days} dias${S.dis>=0?' · '+DSH[S.dis]:''}`;
@@ -692,9 +748,12 @@ async function submit(e){e.preventDefault();const err=$('#fErr');
  err.textContent='';
  const c={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),mc:m.c,b:+$('#fBai').value||0,d:F.dis,s:F.sv,sy:[...F.sy],fx:idade<18?0:idade<25?1:idade<35?2:idade<50?3:4,dur:Math.max(0,Math.min(60,+$('#fDur').value||0)),foco:+$('#fFoco').value,vac:+$('#fVac').value,exa:+$('#fExa').value,at:F.at};const pes={nome,nasc};
  const before=lvl(S.A.mun[m.c]||0);let where='neste aparelho';
- const saveLocal=()=>{S.local.push({...c,src:'local'});store.set('local',S.local);const lp=store.get('pessoais',{});lp[c.id]=pes;store.set('pessoais',lp)};
- if(S.db&&S.dbWrite&&S.db.fs){try{await S.db.add({...c,src:'turma'},pes);where='na base compartilhada'}catch(x){if(x.pub){toast('Os sintomas foram enviados, mas o nome não pôde ser salvo. Tente de novo mais tarde.');where='na base compartilhada'}else{S.dbWrite=false;saveLocal()}}}
- else saveLocal();
+ if(!(S.db&&S.db.fs)){err.textContent='Sem conexão com a base de dados. Verifique a internet e tente de novo.';return}
+ const sendBtn=$('#form button[type=submit]');sendBtn.disabled=true;sendBtn.textContent='Enviando…';
+ try{await S.db.add({...c,src:'turma'},pes);where='na base compartilhada'}
+ catch(x){if(!x.pub){err.textContent='Não foi possível enviar agora. Tente de novo em instantes.';return}toast('Os sintomas foram enviados, mas o nome não pôde ser salvo. Avise a equipe.');where='na base compartilhada'}
+ finally{sendBtn.disabled=false;sendBtn.textContent='Enviar notificação'}
+ $('#fNome').value='';$('#fNasc').value='';$('#fOk').checked=false;
  store.set('lastMun',m.c);
  render(m.c);const after=lvl(S.A.mun[m.c]||0);if(after===5&&before<5)toast(`${m.n} entrou em ALERTA com esta notificação.`);
  const grave=c.s===3,b=bNames(m)[c.b];
@@ -711,7 +770,7 @@ function renderAnalysis(){const list=S.list;const G=[list.filter(c=>c.d<2),list.
  $('#perfil').innerHTML=`<thead><tr><th>Doença</th><th>Casos</th><th>Graves</th><th>Duração média</th><th>Buscou atendimento</th></tr></thead><tbody>${DIS.map((d,i)=>{const l=list.filter(c=>c.d===i),n=l.length||1;return`<tr><td style="white-space:nowrap"><i class="dot" style="background:${DCOL[i]}"></i> ${DSH[i]}</td><td>${nf(l.length)}</td><td>${Math.round(l.filter(c=>c.s===3).length/n*100)}%</td><td>${(l.reduce((a,c)=>a+c.dur,0)/n).toFixed(1)} dias</td><td>${Math.round(l.filter(c=>c.at>0).length/n*100)}%</td></tr>`}).join('')}</tbody>`;
  $('#dataInfo').innerHTML=`<p>${nf(S.local.length)} deste aparelho · ${nf(S.shared.length)} da base da turma. No painel: ${nf(list.length)} no período.</p>`}
 const COLS=['carimbo_data_hora','faixa_etaria','regiao','foco_mosquito','vacinacao_respiratoria','diagnostico','confirmacao_exame','sintomas','duracao_dias','atendimento_medico','municipio','codigo_ibge','mesorregiao','gravidade','origem'];
-const q=v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v;
+const q=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 const fmt=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:00`};
 function toCSV(){return[COLS.join(','),...all().sort((a,b)=>a.t-b.t).map(c=>{const m=S.by[c.mc];return[fmt(c.t),FX[c.fx],bNames(m)[c.b],FOCO[c.foco],VAC[c.vac],DIS[c.d],EXA[c.exa],c.sy.map(i=>SYM[i]).join(', '),c.dur,AT[c.at],m.n,m.c,S.geo.meso[m.m],SEV[c.s-1],c.src].map(q).join(',')})].join('\n')}
 function parseCSV(txt){const rows=[];let r=[],f='',Q=false;for(let i=0;i<txt.length;i++){const ch=txt[i];if(Q){if(ch==='"'){if(txt[i+1]==='"'){f+='"';i++}else Q=false}else f+=ch}else if(ch==='"')Q=true;else if(ch===','){r.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=ch}if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()))}
@@ -745,6 +804,7 @@ initTheme();
 /* ---------- inicialização ---------- */
 async function init(){
  try{const r=await fetch('ma-municipios.json');S.geo=await r.json()}catch(e){$('#finding').textContent='Não foi possível carregar o mapa.';return}
+ try{localStorage.removeItem('vigima.pessoais')}catch(_){}
  S.mun=S.geo.mun;S.mun.forEach(m=>S.by[m.c]=m);
  const f=store.get('f',null);if(f){S.dis=f.dis??-1;S.days=f.days||14;S.view=f.view||'mun'}
  S.local=store.get('local',[]).map(o=>{const c=clean(o,o.id);return c&&{...c,id:o.id,src:'local'}}).filter(Boolean);
@@ -777,6 +837,7 @@ const FS_BASE='https://firestore.googleapis.com/v1/projects/vigima-75194/databas
 const FS_URL=FS_BASE+'/notificacoes';
 // Chave pública da Web do projeto Firebase (Configurações do projeto > Geral). Usada só para o login do relatório.
 const FB_API_KEY='AIzaSyCqsdvdxfvyY2JFlZhjmIn3nJKkkq7iTWw';
+const liveTxt=()=>`Ao vivo · ${nf(S.shared.length)} ${S.shared.length===1?'notificação':'notificações'}`;
 const FS_KEYS=['t','mc','b','d','s','sy','fx','dur','foco','vac','exa','at','src'];
 const fsEnc=v=>typeof v==='string'?{stringValue:v}:Array.isArray(v)?{arrayValue:{values:v.map(fsEnc)}}:{integerValue:String(Math.round(+v||0))};
 const fsDec=f=>f==null?null:'stringValue'in f?f.stringValue:'integerValue'in f?+f.integerValue:'doubleValue'in f?+f.doubleValue:'arrayValue'in f?(f.arrayValue.values||[]).map(fsDec):null;
@@ -784,7 +845,7 @@ async function fsQuery(col,limit,token){const h={'Content-Type':'application/jso
 async function fsList(){return(await fsQuery('notificacoes',1000)).map(({id,o})=>clean(o,id)).filter(Boolean)}
 function connectFirestore(set){
  set('','Conectando à base compartilhada…');
- const pull=async()=>{try{S.shared=await fsList();set('live',`Ao vivo · ${nf(S.shared.length)} notificações`);S.db=S.db||{fs:true,add:async(c,pes)=>{const fields={};for(const k of FS_KEYS)if(c[k]!=null)fields[k]=fsEnc(c[k]);const r=await fetch(FS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});if(!r.ok)throw new Error(r.status);const d=await r.json();const id=d.name.split('/').pop();const sc=clean(c,id);if(sc)S.shared.push(sc);set('live',`Ao vivo · ${nf(S.shared.length)} notificações`);
+ const pull=async()=>{try{S.shared=await fsList();set('live',liveTxt());S.db=S.db||{fs:true,add:async(c,pes)=>{const fields={};for(const k of FS_KEYS)if(c[k]!=null)fields[k]=fsEnc(c[k]);const r=await fetch(FS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});if(!r.ok)throw new Error(r.status);const d=await r.json();const id=d.name.split('/').pop();const sc=clean(c,id);if(sc)S.shared.push(sc);set('live',liveTxt());
   if(pes){const r2=await fetch(`${FS_BASE}/pessoais?documentId=${encodeURIComponent(id)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{nome:fsEnc(pes.nome),nasc:fsEnc(pes.nasc),t:fsEnc(c.t)}})});if(!r2.ok){const e=new Error('pessoais '+r2.status);e.pub=true;throw e}}}};render();return true}catch(_){if(!S.db)set('','Dados neste aparelho');return false}};
  pull().then(ok=>{if(ok)setInterval(()=>{if(!document.hidden)pull()},15000)});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.db)pull()})}
@@ -797,17 +858,16 @@ async function relLogin(e){e.preventDefault();const err=$('#rErr'),email=$('#rEm
  if(!email||!pass){err.textContent='Informe e-mail e senha.';return}
  const btn=e.submitter||$('#relLogin button');btn.disabled=true;btn.textContent='Entrando…';
  try{const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB_API_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass,returnSecureToken:true})});const j=await r.json();
-  if(!r.ok){const c=(j.error&&j.error.message)||'';err.textContent=/INVALID|NOT_FOUND|PASSWORD/.test(c)?'E-mail ou senha incorretos.':/TOO_MANY/.test(c)?'Muitas tentativas. Espere alguns minutos.':'Não foi possível entrar ('+c+').';return}
+  if(!r.ok){const c=(j.error&&j.error.message)||'';err.textContent=/TOO_MANY/.test(c)?'Muitas tentativas. Espere alguns minutos.':'Acesso não autorizado.';return}
   R.token=j.idToken;R.email=email;$('#rPass').value='';await relLoad()}
  catch(_){err.textContent='Sem conexão com o Firebase. Tente de novo.'}
  finally{btn.disabled=false;btn.textContent='Entrar e carregar os dados'}}
 async function relLoad(){const msg=$('#rMsg');msg.textContent='Carregando…';
  let pub,pes;try{[pub,pes]=await Promise.all([fsQuery('notificacoes',5000),fsQuery('pessoais',5000,R.token)])}
- catch(x){if(x.status===401||x.status===403){if(!pub){R.token=null;$('#relOut').hidden=true;$('#relLogin').hidden=false;$('#rErr').textContent=x.status===401?'A sessão expirou. Entre de novo.':'Esta conta não tem permissão para ver o relatório.';return}}msg.textContent='Não foi possível carregar os dados. Tente "Atualizar dados".';return}
- const P={};for(const{id,o}of pes)P[id]=o;const lp=store.get('pessoais',{});
+ catch(x){if(x.status===401||x.status===403){if(!pub){R.token=null;$('#relOut').hidden=true;$('#relLogin').hidden=false;$('#rErr').textContent=x.status===401?'A sessão expirou. Entre de novo.':'Acesso não autorizado.';return}}msg.textContent='Não foi possível carregar os dados. Tente "Atualizar dados".';return}
+ const P={};for(const{id,o}of pes)P[id]=o;
  const rows=[];for(const{id,o}of pub){const c=clean(o,id);if(!c)continue;rows.push({...c,src:'compartilhada',...(P[id]||{nome:'',nasc:''})})}
- for(const c of S.local){rows.push({...c,src:'este aparelho',...(lp[c.id]||{nome:'',nasc:''})})}
- R.rows=rows.sort((a,b)=>b.t-a.t);$('#relLogin').hidden=true;$('#relOut').hidden=false;
+ R.rows=rows.sort((a,b)=>b.t-a.t);R.ids={pub:pub.map(x=>x.id),pes:pes.map(x=>x.id)};$('#relLogin').hidden=true;$('#relOut').hidden=false;
  msg.textContent=`Conectado como ${R.email} · dados carregados às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}.`;relRender()}
 function relFiltered(){const q=norm(R.q);return R.rows.filter(c=>(!R.days||c.t>=Date.now()-R.days*DAY)&&(R.dis<0||c.d===R.dis)&&(!q||norm(c.nome||'').includes(q)||norm(S.by[c.mc].n).includes(q)))}
 function relCount(list,keyFn,labels,colors){const n=labels.map(()=>0);for(const c of list)for(const k of [].concat(keyFn(c)))if(k!=null&&k>=0)n[k]++;return rowsHTML(labels.map((l,i)=>({name:l,k:i,act:'',v:n[i],n:`${nf(n[i])} · ${list.length?Math.round(n[i]/list.length*100):0}%`,col:colors?colors[i]:'var(--acc)'})).sort((a,b)=>b.v-a.v).filter(x=>x.v))||'<p class="mut">Sem dados.</p>'}
@@ -826,6 +886,16 @@ function relRender(){const list=relFiltered();
  $('#rTab').innerHTML=`<thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${list.map(c=>{const r=relRow(c);return`<tr class="g${c.s}">${r.map((v,i)=>`<td${i===8?' class="sy"':''}>${esc(v)}</td>`).join('')}</tr>`}).join('')||`<tr><td colspan="${H.length}" class="mut">Nenhuma notificação com estes filtros.</td></tr>`}</tbody>`;
  R.H=H;$('#rPrintSub').textContent=`${nf(list.length)} notificações · ${R.days?'últimos '+R.days+' dias':'todo o período'}${R.dis>=0?' · '+DSH[R.dis]:''} · gerado em ${new Date().toLocaleString('pt-BR')}`}
 function relRow(c){const m=S.by[c.mc],a=ageOf(c.nasc);return[fmt(c.t),c.nome||'(não informado)',fmtD(c.nasc),a==null?'':String(a),m.n,bNames(m)[c.b]||'',DIS[c.d],SEV[c.s-1],c.sy.map(i=>SYL[i]).join(', '),String(c.dur),ATL[c.at]||'',FOCO[c.foco],VAC[c.vac],EXA[c.exa],c.src]}
+async function relWipe(){if(!R.token)return;const n=(R.ids?.pub.length||0);
+ const ok=prompt(`Isto apaga DEFINITIVAMENTE as ${n} notificações do banco, com nomes e datas de nascimento. Não dá para desfazer.\n\nBaixe a planilha antes, se precisar.\n\nPara confirmar, digite APAGAR:`);
+ if((ok||'').trim().toUpperCase()!=='APAGAR'){$('#rMsg').textContent='Nada foi apagado.';return}
+ const msg=$('#rMsg'),b=$('#rWipe');b.disabled=true;let done=0,fail=0;
+ const del=async(col,id)=>{const r=await fetch(`${FS_BASE}/${col}/${encodeURIComponent(id)}`,{method:'DELETE',headers:{Authorization:'Bearer '+R.token}});r.ok?done++:fail++;msg.textContent=`Apagando… ${done} de ${total}`};
+ try{const[pub,pes]=await Promise.all([fsQuery('notificacoes',10000),fsQuery('pessoais',10000,R.token)]);var total=pub.length+pes.length;
+  for(const x of pes)await del('pessoais',x.id);for(const x of pub)await del('notificacoes',x.id)}catch(_){fail++}
+ b.disabled=false;S.shared=[];render();const sy=$('#sync span:last-child');if(sy&&$('#sync').classList.contains('live'))sy.textContent=liveTxt();
+ msg.textContent=fail?`Foram apagados ${done} registros, mas ${fail} falharam. Confira se as regras permitem apagar e tente de novo.`:`Pronto: ${done} registros apagados. O banco está vazio.`;
+ if(!fail){R.rows=[];relRender()}}
 function relInit(){
  $('#relLogin').addEventListener('submit',relLogin);
  seg($('#rDays'),[[0,'Tudo'],[7,'7 dias'],[30,'30 dias']],()=>R.days,v=>R.days=+v||0);
@@ -834,6 +904,7 @@ function relInit(){
  $('#rBusca').addEventListener('input',e=>{R.q=e.target.value;relRender()});
  $('#rReload').onclick=()=>relLoad();
  $('#rPrint').onclick=()=>window.print();
+ $('#rWipe').onclick=relWipe;
  $('#rOut').onclick=()=>{R.token=null;R.rows=[];$('#rTab').innerHTML='';$('#relOut').hidden=true;$('#relLogin').hidden=false;$('#rErr').textContent=''};
  $('#rCsv').onclick=()=>{const list=relFiltered();const csv='﻿'+[R.H,...list.map(relRow)].map(r=>r.map(q).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`vigima-relatorio-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}}
 init();
