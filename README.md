@@ -38,7 +38,7 @@ python -m http.server 8000
 ## Sobre os dados
 
 - O painel mostra **apenas as notificações feitas pelos usuários**. Não há casos fictícios.
-- As notificações vão para uma base compartilhada no Firebase (Firestore, projeto `vigima-75194`), e todos os visitantes veem os mesmos dados. O painel se atualiza a cada 15 segundos. As regras de segurança estão em `firestore.rules`: qualquer pessoa pode ler e adicionar notificações, mas ninguém pode alterar nem apagar.
+- As notificações vão para uma base compartilhada no Firebase (Firestore, projeto `vigima-75194`, banco `default`), e todos os visitantes veem os mesmos dados. O painel se atualiza a cada 15 segundos. As regras de segurança estão em `firestore.rules`: qualquer pessoa pode ler e adicionar notificações, mas ninguém pode alterar nem apagar.
 - Se a base estiver fora do ar, o painel mostra "Dados neste aparelho" e as notificações ficam salvas só no navegador (`localStorage`).
 - A triagem é educativa e **não é diagnóstico**. Na dúvida, procure uma unidade de saúde.
 - Só São Luís tem bairros reais, em posição aproximada. Nos demais municípios, os territórios são zonas ilustrativas (Centro, Norte, Sul, Leste e Oeste).

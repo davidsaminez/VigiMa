@@ -698,7 +698,7 @@ async function connectDB(){const sync=$('#sync');const set=(cls,t)=>{sync.classN
  const timer=setTimeout(()=>set('','Base da turma ainda não respondeu'),10000);
  try{col.orderBy('t','desc').limit(1000).onSnapshot(snap=>{clearTimeout(timer);S.shared=snap.docs.map(d=>clean(d.data(),d.id)).filter(Boolean);set('live',`Ao vivo · ${S.shared.length} da turma`);render()},()=>{clearTimeout(timer);S.db=null;set('','Dados neste aparelho')})}catch(_){clearTimeout(timer);S.db=null;set('','Dados neste aparelho')}}
 /* ---------- base compartilhada no Firebase (Firestore, via API REST) ---------- */
-const FS_URL='https://firestore.googleapis.com/v1/projects/vigima-75194/databases/(default)/documents/notificacoes';
+const FS_URL='https://firestore.googleapis.com/v1/projects/vigima-75194/databases/default/documents/notificacoes';
 const FS_KEYS=['t','mc','b','d','s','sy','fx','dur','foco','vac','exa','at','src'];
 const fsEnc=v=>typeof v==='string'?{stringValue:v}:Array.isArray(v)?{arrayValue:{values:v.map(fsEnc)}}:{integerValue:String(Math.round(+v||0))};
 const fsDec=f=>f==null?null:'stringValue'in f?f.stringValue:'integerValue'in f?+f.integerValue:'doubleValue'in f?+f.doubleValue:'arrayValue'in f?(f.arrayValue.values||[]).map(fsDec):null;
