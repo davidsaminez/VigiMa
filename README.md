@@ -11,7 +11,7 @@ Painel de vigilância epidemiológica colaborativa, desenvolvido como trabalho d
 - **Guia:** sintomas e cuidados de gripe, COVID-19, dengue, zika e chikungunya.
 - **Tema claro ou escuro:** botão no topo da página alterna entre Automático (segue o aparelho), Claro e Escuro. A escolha fica salva.
 - **Relatório (restrito):** com login da equipe, carrega todas as notificações com nome, data de nascimento, idade, sintomas, atendimento e demais respostas. Tem resumos, filtros, busca, planilha CSV e impressão/PDF.
-- **Análise:** perfil por doença e exportação dos dados em CSV (formato usado pelo `eda_turma.py`).
+- **Análise:** prevalência de sintomas por grupo clínico e perfil por doença, calculados com as fichas enviadas pela aba Notificar (sem nome nem data de nascimento).
 
 ## Como o risco é calculado
 
