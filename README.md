@@ -2,7 +2,7 @@
 
 Painel de vigilância epidemiológica colaborativa, desenvolvido como trabalho de Biotecnologia Preta. Qualquer pessoa notifica sintomas e o mapa do Maranhão mostra, quase em tempo real, onde os casos se concentram.
 
-**Autores:** [nomes do grupo] · **Disciplina:** [disciplina] · **Data:** [data]
+**Autores:** David Saminez Ferreira, Isabelle Christine Alves da Silva, Nicolly Carvalho Cutrim e Ryckson Leonardo Barris Garcez· **Disciplina:** Fundamentos de Química Orgânica e Biotecnologia · **Data:** 01/12/2026
 
 ## O que o projeto faz
 
