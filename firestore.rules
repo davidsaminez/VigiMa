@@ -24,5 +24,24 @@ service cloud.firestore {
 
       allow update, delete: if false;
     }
+
+    // Nome e data de nascimento: qualquer pessoa pode ENVIAR junto com a
+    // notificação, mas só a conta da equipe (login do relatório) pode LER.
+    // Troque SEU_EMAIL_AQUI pelo e-mail da conta criada em Authentication.
+    match /pessoais/{id} {
+      allow read: if request.auth != null
+                  && request.auth.token.email in ['SEU_EMAIL_AQUI'];
+      allow create: if request.resource.data.keys().hasOnly(['nome','nasc','t'])
+                    && request.resource.data.nome is string
+                    && request.resource.data.nome.size() >= 3
+                    && request.resource.data.nome.size() <= 120
+                    && request.resource.data.nasc is string
+                    && request.resource.data.nasc.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+                    && request.resource.data.t is int
+                    && request.resource.data.t > request.time.toMillis() - 600000
+                    && request.resource.data.t < request.time.toMillis() + 600000
+                    && exists(/databases/$(database)/documents/notificacoes/$(id));
+      allow update, delete: if false;
+    }
   }
 }

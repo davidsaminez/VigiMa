@@ -7,9 +7,10 @@ Painel de vigilância epidemiológica colaborativa, desenvolvido como trabalho d
 ## O que o projeto faz
 
 - **Painel:** mapa de calor dos 217 municípios (e das 5 mesorregiões), números-chave, tendência, ranking e ocorrências recentes. Filtros por doença e por período (7, 14 ou 30 dias).
-- **Notificar:** formulário de menos de 1 minuto, sem dados pessoais. Mostra uma triagem educativa com a afinidade a cada doença e pede a gravidade (leve, moderada ou grave).
+- **Notificar:** formulário de cerca de 1 minuto. Pede nome, data de nascimento e se a pessoa procurou atendimento médico (posto de saúde, UPA ou hospital), além dos sintomas, e exige autorização de uso dos dados. Mostra uma triagem educativa com a afinidade a cada doença e pede a gravidade (leve, moderada ou grave).
 - **Guia:** sintomas e cuidados de gripe, COVID-19, dengue, zika e chikungunya.
 - **Tema claro ou escuro:** botão no topo da página alterna entre Automático (segue o aparelho), Claro e Escuro. A escolha fica salva.
+- **Relatório (restrito):** com login da equipe, carrega todas as notificações com nome, data de nascimento, idade, sintomas, atendimento e demais respostas. Tem resumos, filtros, busca, planilha CSV e impressão/PDF.
 - **Análise:** perfil por doença e exportação dos dados em CSV (formato usado pelo `eda_turma.py`).
 
 ## Como o risco é calculado
@@ -60,3 +61,7 @@ Coloque na pasta `docs/` o arquivo dos slides (PDF ou PowerPoint), se for entreg
 ## Créditos
 
 Malha de municípios e mesorregiões: IBGE.
+
+## Privacidade (LGPD)
+
+Nome e data de nascimento ficam na coleção `pessoais`, separada das notificações públicas. As regras em `firestore.rules` só deixam a conta da equipe ler essa coleção. O painel público mostra apenas dados anônimos. O login do relatório usa o Firebase Authentication (e-mail e senha); a chave da Web fica em `FB_API_KEY`, no `index.html`.
