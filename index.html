@@ -649,7 +649,7 @@ function importCSV(txt){const rows=parseCSV(txt.replace(/^﻿/,''));if(rows.leng
   const t=Date.parse(g('carimbo_data_hora').replace(' ','T'));
   S.local.push({id:'i'+Date.now().toString(36)+n,t:isNaN(t)?Date.now():t,mc:m.c,b:bi<0?0:bi,d,s,sy,fx:Math.max(0,FX.findIndex(x=>norm(x)===norm(g('faixa_etaria')))),dur:Math.max(0,Math.min(60,parseInt(g('duracao_dias'))||0)),foco:Math.max(0,FOCO.findIndex(x=>norm(x)===norm(g('foco_mosquito')))),vac:Math.max(0,VAC.findIndex(x=>norm(x)===norm(g('vacinacao_respiratoria')))),exa:norm(g('confirmacao_exame'))==='sim'?1:0,at,src:'local'});n++}
  store.set('local',S.local);render();return n}
-function clean(o,id){if(!o||!S.by[o.mc])return null;const I=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v||0)));const t=+o.t;if(!isFinite(t))return null;
+function clean(o,id){if(!o||o.src==='teste'||!S.by[o.mc])return null;const I=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v||0)));const t=+o.t;if(!isFinite(t))return null;
  return{id:'s'+id,t,mc:String(o.mc),b:I(o.b,0,bNames(S.by[o.mc]).length-1),d:I(o.d,0,4),s:I(o.s,1,3),sy:Array.isArray(o.sy)?o.sy.map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<SYM.length).slice(0,16):[],fx:I(o.fx,0,4),dur:I(o.dur,0,60),foco:I(o.foco,0,2),vac:I(o.vac,0,3),exa:I(o.exa,0,1),at:I(o.at,0,2),src:'turma'}}
 
 /* ---------- utilidades de interface ---------- */
