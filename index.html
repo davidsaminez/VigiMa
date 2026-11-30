@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VigiMA – Vigilância no Maranhão</title>
+<script>try{var t=localStorage.getItem('vigima.theme');if(t=='"light"'||t=='"dark"')document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">
 <style>
 /* VOICE: sala de situação epidemiológica, clínica e direta, urgente sem alarmismo
@@ -34,7 +35,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tabs a:hover{background:#16233a;color:#fff}
 .tabs a[aria-current=page]{background:#1b3150;color:#fff}
 .tabs svg{width:18px;height:18px;flex:none}
+.themeb{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:44px;min-height:44px;padding:0 10px;border:1px solid #2a3a52;border-radius:9px;background:none;color:#b8c5d6;cursor:pointer;font-size:.85rem;font-weight:500}
+.themeb:hover{background:#16233a;color:#fff}
+.themeb svg{width:18px;height:18px}
+.themeb .tl{display:none}
+@media(min-width:1000px){.themeb .tl{display:inline}}
 @media(max-width:760px){
+ .themeb{margin-left:auto}
  .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:#0b1422;border-top:1px solid #1f2c40;justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:30}
  .tabs a{flex-direction:column;gap:2px;font-size:.72rem;padding:6px 4px;flex:1;justify-content:center}
  body{padding-bottom:76px}
@@ -216,6 +223,7 @@ footer{padding:20px 0 30px;color:var(--mut);font-size:.86rem;border-top:1px soli
    <a href="#guia" data-v="guia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h11a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h7M8 13h5"/></svg>Guia</a>
    <a href="#analise" data-v="analise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Análise</a>
   </nav>
+  <button type="button" class="themeb" id="themeBtn" aria-label="Mudar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"></svg><span class="tl"></span></button>
  </div>
 </header>
 
@@ -234,7 +242,6 @@ footer{padding:20px 0 30px;color:var(--mut);font-size:.86rem;border-top:1px soli
   <div class="seg" id="fDays" role="group" aria-label="Período"></div>
   <div class="seg" id="fView" role="group" aria-label="Cor do mapa"></div>
   <input type="search" class="search" id="mSearch" list="munList" placeholder="Buscar município…" aria-label="Buscar município" autocomplete="off">
-  <label class="toggle"><input type="checkbox" id="sim"> Simular notificações ao vivo</label>
  </div>
  <div class="stackm">
  <div class="kpis" id="kpis"></div>
@@ -343,7 +350,6 @@ footer{padding:20px 0 30px;color:var(--mut);font-size:.86rem;border-top:1px soli
  </div>
  <div class="grid2" style="margin-top:14px">
   <div class="card"><h3>Dados incluídos</h3><div id="dataInfo"></div>
-   <label class="toggle"><input type="checkbox" id="showDemo" checked> Incluir dados de demonstração</label>
    <div class="actions">
     <button class="btn" type="button" id="copyCsv">Copiar CSV</button>
     <label class="btn ghost" for="impFile">Importar CSV</label><input type="file" id="impFile" accept=".csv,text/csv" class="sr">
@@ -357,7 +363,7 @@ footer{padding:20px 0 30px;color:var(--mut);font-size:.86rem;border-top:1px soli
     <li><b>Mapa:</b> contornos oficiais dos 217 municípios (malha do IBGE) e das 5 mesorregiões do IBGE.</li>
     <li><b>Cores:</b> azul e ciano indicam risco baixo; amarelo, laranja e vermelho indicam risco crescente.</li>
     <li><b>Bairros:</b> São Luís usa bairros reais em posição aproximada; nos demais municípios o território é dividido em zonas (Centro, Norte, Sul, Leste e Oeste). A divisão é ilustrativa.</li>
-    <li><b>Dados:</b> os casos de demonstração são fictícios. As notificações da turma entram junto e podem ser exportadas para o <code>eda_turma.py</code>.</li>
+    <li><b>Dados:</b> o painel mostra apenas as notificações feitas pelos usuários. Elas podem ser exportadas para o <code>eda_turma.py</code>.</li>
    </ul>
   </div>
  </div>
@@ -387,7 +393,7 @@ footer{padding:20px 0 30px;color:var(--mut);font-size:.86rem;border-top:1px soli
 
 <datalist id="munList"></datalist>
 <div class="toast" id="toast" role="status"></div>
-<footer><div class="wrap">VigiMA, protótipo acadêmico do Projeto Cores da Biotecnologia (Biotecnologia Preta, UFMA). Dados de demonstração fictícios. Malha municipal: IBGE. Não use para diagnóstico.</div></footer>
+<footer><div class="wrap">VigiMA, protótipo acadêmico do Projeto Cores da Biotecnologia (Biotecnologia Preta, UFMA). Dados informados pelos usuários. Malha municipal: IBGE. Não use para diagnóstico.</div></footer>
 
 <script>
 {
@@ -419,22 +425,11 @@ const GEN=['Centro','Zona Norte','Zona Sul','Zona Leste','Zona Oeste'];
 const bNames=m=>m.n==='São Luís'?SLZ.map(b=>b[0]):GEN;
 
 /* ---------- estado ---------- */
-const S={geo:null,mun:[],by:{},demo:[],local:[],shared:[],showDemo:true,dis:-1,days:14,view:'mun',sel:null,db:null,dbWrite:true};
+const S={geo:null,mun:[],by:{},local:[],shared:[],dis:-1,days:14,view:'mun',sel:null,db:null,dbWrite:true};
 const store={get(k,d){try{const v=localStorage.getItem('vigima.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('vigima.'+k,JSON.stringify(v))}catch(e){}}};
 
 function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const pick=(r,w)=>{let s=w.reduce((a,b)=>a+b,0)*r(),i=0;for(;i<w.length;i++){s-=w[i];if(s<=0)return i}return w.length-1};
-
-/* ---------- dados de demonstração ---------- */
-const CITYW={'São Luís':55,'Imperatriz':28,'São José de Ribamar':17,'Timon':17,'Caxias':16,'Codó':11,'Paço do Lumiar':13,'Açailândia':10,'Bacabal':9,'Balsas':9,'Santa Inês':8,'Barra do Corda':7,'Pinheiro':7,'Chapadinha':6,'Grajaú':6,'Itapecuru Mirim':5,'Santa Luzia':5,'Buriticupu':5,'Coroatá':5,'Zé Doca':4,'Presidente Dutra':4,'Pedreiras':4,'Viana':3,'Lago da Pedra':3,'Estreito':3,'Tutóia':3,'Barreirinhas':3,'Rosário':3,'Vargem Grande':3,'Raposa':3};
-const HOT=[['São Luís',2,['Cohab','Cidade Operária','Coroadinho','Anil'],46],['Imperatriz',4,['Zona Norte','Centro'],26],['Caxias',0,['Centro','Zona Leste'],16],['Timon',2,['Zona Sul','Centro'],14],['Codó',3,['Centro'],7],['Balsas',2,['Zona Oeste'],7],['Santa Inês',0,['Centro'],5]];
-const MIX=[[20,12,36,8,24],[14,9,46,9,22],[15,9,40,10,26],[14,8,34,9,35],[13,8,46,9,24]];
-function symptomsFor(r,d,s){const w=W[d],mx=Math.max(...Object.values(w));let sy=Object.keys(w).filter(k=>r()<w[k]/mx*.85).map(Number);if(sy.length<2)sy=Object.keys(w).map(Number).sort((a,b)=>w[b]-w[a]).slice(0,2);if(s===3)sy.push(d<2?13:(r()<.6?14:15));return sy}
-function makeCase(r,m,d,bi,age,sevBoost=0){const x=r()+sevBoost,s=x<.62?1:x<.9?2:3;const nb=bNames(m).length;return{id:'d'+Math.floor(r()*1e9),t:Date.now()-age,mc:m.c,b:bi==null?pick(r,bNames(m).map((n,i)=>i===0?3:n==='Zona Rural'?.6:1)):Math.min(bi,nb-1),d,s,sy:symptomsFor(r,d,s),fx:pick(r,[18,30,24,18,10]),dur:1+Math.floor(r()*7),foco:pick(r,[4,4,2]),vac:pick(r,[5,2,1,2]),exa:r()<.3?1:0,at:s===3?(r()<.5?2:1):s===2?1:(r()<.2?1:0),src:'demo'}}
-function seedDemo(){const r=rng(2026),o=[];
- for(const m of S.mun){const base=CITYW[m.n]??(r()<.3?0:.3+r()*1.6);const n=Math.round(base*2.3*(.7+r()*.6));for(let i=0;i<n;i++)o.push(makeCase(r,m,pick(r,MIX[m.m]),null,r()*30*DAY))}
- for(const [n,d,bs,k] of HOT){const m=S.mun.find(x=>x.n===n);if(!m)continue;const names=bNames(m);for(let i=0;i<k;i++){const bi=names.indexOf(bs[Math.floor(r()*bs.length)]);o.push(makeCase(r,m,r()<.8?d:pick(r,MIX[m.m]),bi<0?0:bi,(r()**2)*9*DAY,.08))}}
- return o}
 
 /* ---------- geometria ---------- */
 const dec=e=>{let x=e[0],y=e[1];const p=[[x,y]];for(let i=2;i<e.length;i+=2){x+=e[i];y+=e[i+1];p.push([x,y])}return p};
@@ -456,7 +451,7 @@ function cityGeo(m){if(m.g)return m.g;
  return m.g={rings,poly,bb,cells,cents,names:bNames(m)}}
 
 /* ---------- dados combinados e risco ---------- */
-const all=()=>[...(S.showDemo?S.demo:[]),...S.local,...S.shared];
+const all=()=>{const seen=new Set();return[...S.local,...S.shared].filter(c=>!seen.has(c.id)&&seen.add(c.id))};
 const inPeriod=c=>Date.now()-c.t<=S.days*DAY&&(S.dis<0||c.d===S.dis);
 const wAge=t=>{const a=(Date.now()-t)/DAY;return a<=3?1:a<=7?.7:a<=14?.45:.25};
 function agg(list){const mun={},meso=[0,0,0,0,0],mesoN=[0,0,0,0,0],munN={};for(const c of list){const v=c.s*wAge(c.t);mun[c.mc]=(mun[c.mc]||0)+v;munN[c.mc]=(munN[c.mc]||0)+1;const m=S.by[c.mc];if(m){meso[m.m]+=v;mesoN[m.m]++}}return{mun,munN,meso,mesoN}}
@@ -532,7 +527,7 @@ function render(flash){const list=all().filter(inPeriod);S.list=list;S.A=agg(lis
  const affected=S.mun.filter(m=>A.munN[m.c]).length;
  $('#kpis').innerHTML=`<div class="kpi"><b>${nf(list.length)}</b><span>notificações em ${S.days} dias</span></div><div class="kpi ${nAl?'hot':''}"><b>${nAl}</b><span>municípios em alerta</span></div><div class="kpi"><b style="color:var(--al)">${nf(graves)}</b><span>casos graves</span></div><div class="kpi"><b>${affected}<small style="font-size:.5em;color:var(--mut)"> /217</small></b><span>municípios com casos</span></div>`;
  const alN=S.mun.filter((m,i)=>lvls[i]===5).sort((a,b)=>A.mun[b.c]-A.mun[a.c]).map(m=>m.n);
- $('#finding').textContent=list.length?`${alN.length?(alN.length===1?alN[0]+' está em alerta':alN.slice(0,3).join(', ')+(alN.length>3?` e mais ${alN.length-3}`:'')+' estão em alerta'):'Nenhum município em alerta'}${nHi?`, ${nHi} em risco alto`:''}. ${S.dis<0?DSH[top]+' lidera as notificações':DSH[S.dis]+' selecionada'} nos últimos ${S.days} dias.`:'Nenhuma notificação no período escolhido.';
+ $('#finding').textContent=list.length?`${alN.length?(alN.length===1?alN[0]+' está em alerta':alN.slice(0,3).join(', ')+(alN.length>3?` e mais ${alN.length-3}`:'')+' estão em alerta'):'Nenhum município em alerta'}${nHi?`, ${nHi} em risco alto`:''}. ${S.dis<0?DSH[top]+' lidera as notificações':DSH[S.dis]+' selecionada'} nos últimos ${S.days} dias.`:'Ainda não há notificações no período escolhido. Use a aba Notificar para registrar o primeiro caso.';
  const mx=[0,1,2,3,4].map(i=>({name:MESO_S[i],k:i,act:'meso',v:A.meso[i],n:nf(A.mesoN[i]),col:LV[Math.max(1,lvl(A.meso[i],12))][1]})).sort((a,b)=>b.v-a.v);
  $('#mesoRows').innerHTML=rowsHTML(mx);
  $('#topRows').innerHTML=rowsHTML(labelList.slice(0,8).map(m=>({name:m.n,k:m.c,act:'city',v:A.mun[m.c],n:nf(A.munN[m.c]||0),col:LV[lvl(A.mun[m.c]||0)][1]})))||'<p class="mut">Sem casos no período.</p>';
@@ -639,7 +634,7 @@ function renderAnalysis(){const list=S.list;const G=[list.filter(c=>c.d<2),list.
  const p=SYM.slice(0,13).map((s,i)=>G.map(g=>g.length?Math.round(g.filter(c=>c.sy.includes(i)).length/g.length*100):0));
  $('#prev').innerHTML=`<div class="l small mut">Respiratórias (${G[0].length})</div><div></div><div class="small mut">Arboviroses (${G[1].length})</div>`+p.map((v,i)=>`<div class="l" title="${v[0]}%"><i style="width:${v[0]}%;background:${DCOL[0]}"></i></div><div class="c">${SYL[i]}<br><small class="mut">${v[0]}% · ${v[1]}%</small></div><div class="r" title="${v[1]}%"><i style="width:${v[1]}%;background:${DCOL[2]}"></i></div>`).join('');
  $('#perfil').innerHTML=`<thead><tr><th>Doença</th><th>Casos</th><th>Graves</th><th>Duração média</th><th>Buscou atendimento</th></tr></thead><tbody>${DIS.map((d,i)=>{const l=list.filter(c=>c.d===i),n=l.length||1;return`<tr><td style="white-space:nowrap"><i class="dot" style="background:${DCOL[i]}"></i> ${DSH[i]}</td><td>${nf(l.length)}</td><td>${Math.round(l.filter(c=>c.s===3).length/n*100)}%</td><td>${(l.reduce((a,c)=>a+c.dur,0)/n).toFixed(1)} dias</td><td>${Math.round(l.filter(c=>c.at>0).length/n*100)}%</td></tr>`}).join('')}</tbody>`;
- $('#dataInfo').innerHTML=`<p>${nf(S.demo.length)} de demonstração · ${nf(S.local.length)} deste aparelho · ${nf(S.shared.length)} da base da turma. No painel: ${nf(list.length)} no período.</p>`}
+ $('#dataInfo').innerHTML=`<p>${nf(S.local.length)} deste aparelho · ${nf(S.shared.length)} da base da turma. No painel: ${nf(list.length)} no período.</p>`}
 const COLS=['carimbo_data_hora','faixa_etaria','regiao','foco_mosquito','vacinacao_respiratoria','diagnostico','confirmacao_exame','sintomas','duracao_dias','atendimento_medico','municipio','codigo_ibge','mesorregiao','gravidade','origem'];
 const q=v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v;
 const fmt=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:00`};
@@ -662,14 +657,22 @@ let tT;function toast(t){const el=$('#toast');el.textContent=t;el.style.display=
 function seg(el,items,get,setv){el.innerHTML=items.map(([v,l,c])=>`<button type="button" data-v="${v}" aria-pressed="${get()===v}">${c?`<i style="background:${c}"></i>`:''}${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;setv(+b.dataset.v||b.dataset.v);[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));store.set('f',{dis:S.dis,days:S.days,view:S.view});render()}}
 function route(){const v=(location.hash||'#painel').slice(1);const ok=['painel','notificar','guia','analise'].includes(v)?v:'painel';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===ok)&&a.setAttribute('aria-current','page'));if(ok==='painel')requestAnimationFrame(drawTrend);window.scrollTo(0,0)}
 
+/* ---------- tema claro / escuro ---------- */
+const THEMES=[['auto','Automático','<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>'],['light','Claro','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],['dark','Escuro','<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>']];
+function applyTheme(t){const i=Math.max(0,THEMES.findIndex(x=>x[0]===t)),[k,l,ic]=THEMES[i],nx=THEMES[(i+1)%3][1];
+ if(k==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=k;
+ const b=$('#themeBtn');b.querySelector('svg').innerHTML=ic;b.querySelector('.tl').textContent=l;b.title=`Tema: ${l}. Clique para ${nx.toLowerCase()}.`;b.setAttribute('aria-label',`Tema ${l}. Mudar para ${nx}`);
+ if(S.geo){render()}}
+function initTheme(){let t=store.get('theme','auto');applyTheme(t);$('#themeBtn').onclick=()=>{const i=THEMES.findIndex(x=>x[0]===t);t=THEMES[(i+1)%3][0];store.set('theme',t);applyTheme(t)};
+ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(t==='auto'&&S.geo)render()})}
+initTheme();
+
 /* ---------- inicialização ---------- */
 async function init(){
  try{const r=await fetch('ma-municipios.json');S.geo=await r.json()}catch(e){$('#finding').textContent='Não foi possível carregar o mapa.';return}
  S.mun=S.geo.mun;S.mun.forEach(m=>S.by[m.c]=m);
  const f=store.get('f',null);if(f){S.dis=f.dis??-1;S.days=f.days||14;S.view=f.view||'mun'}
  S.local=store.get('local',[]).map(o=>{const c=clean(o,o.id);return c&&{...c,id:o.id,src:'local'}}).filter(Boolean);
- S.showDemo=store.get('demo',true);$('#showDemo').checked=S.showDemo;
- S.demo=seedDemo();
  seg($('#fDisF'),[[-1,'Todas'],...DSH.map((d,i)=>[i,d,DCOL[i]])],()=>S.dis,v=>S.dis=v===-1||v==='-1'?-1:+v);
  seg($('#fDays'),[[7,'7 dias'],[14,'14 dias'],[30,'30 dias']],()=>S.days,v=>S.days=+v);
  seg($('#fView'),[['mun','Municípios'],['meso','Mesorregiões']],()=>S.view,v=>S.view=v);
@@ -683,10 +686,6 @@ async function init(){
  $('#cNotify').onclick=()=>{const m=S.by[S.sel],b=S.selB;closeCity();setMun(m);if(b!=null)$('#fBai').value=b;location.hash='notificar'};
  window.addEventListener('hashchange',()=>{if(!$('#city').hidden)closeCity();route()});
  const ro=new ResizeObserver(()=>drawTrend());ro.observe($('#trend'));
- let simT=null;$('#sim').addEventListener('change',e=>{clearInterval(simT);if(!e.target.checked)return;const r=rng(Date.now()%1e9);
-  simT=setInterval(()=>{const hot=HOT[Math.floor(r()*HOT.length)],m=r()<.55?S.mun.find(x=>x.n===hot[0]):S.mun[Math.floor(r()*S.mun.length)];const names=bNames(m);const bi=m.n===hot[0]?Math.max(0,names.indexOf(hot[2][0])):null;const before=lvl(S.A.mun[m.c]||0);
-   S.demo.push(makeCase(r,m,m.n===hot[0]&&r()<.7?hot[1]:pick(r,MIX[m.m]),bi,r()*3600e3));if(!S.showDemo){S.showDemo=true;$('#showDemo').checked=true}render(m.c);const after=lvl(S.A.mun[m.c]||0);if(after===5&&before<5)toast(`${m.n} entrou em ALERTA.`)},2200)});
- $('#showDemo').addEventListener('change',e=>{S.showDemo=e.target.checked;store.set('demo',S.showDemo);render()});
  $('#copyCsv').onclick=async()=>{const t=toCSV();$('#csvBox').value=t;try{await navigator.clipboard.writeText(t);$('#dataMsg').textContent=`CSV copiado (${nf(all().length)} linhas). Cole num arquivo .csv para usar no eda_turma.py.`}catch(_){$('#csvBox').closest('details').open=true;$('#csvBox').select();$('#dataMsg').textContent='Não foi possível copiar automaticamente: o CSV está na caixa abaixo, selecionado.'}};
  $('#impFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const n=importCSV(await f.text());$('#dataMsg').textContent=`${n} respostas importadas para este aparelho.`;e.target.value=''});
  $('#impPaste').onclick=()=>{const n=importCSV($('#csvBox').value);$('#dataMsg').textContent=n?`${n} respostas importadas para este aparelho.`:'Nada importado: confira se a primeira linha tem os nomes das colunas.'};

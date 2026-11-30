@@ -9,6 +9,7 @@ Painel de vigilância epidemiológica colaborativa, desenvolvido como trabalho d
 - **Painel:** mapa de calor dos 217 municípios (e das 5 mesorregiões), números-chave, tendência, ranking e ocorrências recentes. Filtros por doença e por período (7, 14 ou 30 dias).
 - **Notificar:** formulário de menos de 1 minuto, sem dados pessoais. Mostra uma triagem educativa com a afinidade a cada doença e pede a gravidade (leve, moderada ou grave).
 - **Guia:** sintomas e cuidados de gripe, COVID-19, dengue, zika e chikungunya.
+- **Tema claro ou escuro:** botão no topo da página alterna entre Automático (segue o aparelho), Claro e Escuro. A escolha fica salva.
 - **Análise:** perfil por doença e exportação dos dados em CSV (formato usado pelo `eda_turma.py`).
 
 ## Como o risco é calculado
@@ -25,7 +26,7 @@ O fluxo completo está em [`docs/fluxograma.md`](docs/fluxograma.md).
 
 O app é uma página estática (`index.html`) que carrega `ma-municipios.json`. Por isso, ele precisa ser aberto por um servidor, e não com duplo clique no arquivo.
 
-**GitHub Pages:** em *Settings → Pages*, escolha a branch `main` e a pasta `/ (root)`. O endereço será `https://rykosus.github.io/Trabalho-biotecnologia/`.
+**GitHub Pages:** em *Settings → Pages*, escolha a branch `main` e a pasta `/ (root)`. O endereço será `https://davidsaminez.github.io/VigiMa/`.
 
 **Localmente:**
 
@@ -36,7 +37,7 @@ python -m http.server 8000
 
 ## Sobre os dados
 
-- Os casos de demonstração são **fictícios**, criados para treinar a vigilância.
+- O painel mostra **apenas as notificações feitas pelos usuários**. Não há casos fictícios.
 - As notificações feitas por você ficam no navegador do seu aparelho (`localStorage`). A base compartilhada da turma, com atualização ao vivo, só funciona quando a página roda dentro do Claude. Fora dele, o painel mostra "Dados neste aparelho".
 - A triagem é educativa e **não é diagnóstico**. Na dúvida, procure uma unidade de saúde.
 - Só São Luís tem bairros reais, em posição aproximada. Nos demais municípios, os territórios são zonas ilustrativas (Centro, Norte, Sul, Leste e Oeste).
