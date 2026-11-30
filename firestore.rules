@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /notificacoes/{id} {
+      // Qualquer pessoa pode ver as notificações (o painel é público).
+      allow read: if true;
+
+      // Qualquer pessoa pode ADICIONAR uma notificação, desde que ela venha
+      // no formato do formulário. Ninguém pode alterar nem apagar.
+      allow create: if request.resource.data.keys().hasOnly(
+                         ['t','mc','b','d','s','sy','fx','dur','foco','vac','exa','at','src'])
+                    && request.resource.data.keys().hasAll(['t','mc','d','s','sy'])
+                    && request.resource.data.t is int
+                    && request.resource.data.t > request.time.toMillis() - 600000
+                    && request.resource.data.t < request.time.toMillis() + 600000
+                    && request.resource.data.mc is string
+                    && request.resource.data.mc.size() <= 10
+                    && request.resource.data.d is int
+                    && request.resource.data.d >= 0 && request.resource.data.d <= 4
+                    && request.resource.data.s is int
+                    && request.resource.data.s >= 1 && request.resource.data.s <= 3
+                    && request.resource.data.sy is list
+                    && request.resource.data.sy.size() <= 16;
+
+      allow update, delete: if false;
+    }
+  }
+}

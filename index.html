@@ -618,7 +618,7 @@ async function submit(e){e.preventDefault();const err=$('#fErr');
  err.textContent='';
  const c={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),mc:m.c,b:+$('#fBai').value||0,d:F.dis,s:F.sv,sy:[...F.sy],fx:F.fx,dur:Math.max(0,Math.min(60,+$('#fDur').value||0)),foco:+$('#fFoco').value,vac:+$('#fVac').value,exa:+$('#fExa').value,at:+$('#fAt').value};
  const before=lvl(S.A.mun[m.c]||0);let where='neste aparelho';
- if(S.db&&S.dbWrite){try{await S.db.add({...c,src:'turma'});where='na base compartilhada da turma'}catch(x){S.dbWrite=false;S.local.push({...c,src:'local'});store.set('local',S.local)}}
+ if(S.db&&S.dbWrite){try{await S.db.add({...c,src:'turma'});where='na base compartilhada'}catch(x){S.dbWrite=false;S.local.push({...c,src:'local'});store.set('local',S.local)}}
  else{S.local.push({...c,src:'local'});store.set('local',S.local)}
  store.set('lastMun',m.c);
  render(m.c);const after=lvl(S.A.mun[m.c]||0);if(after===5&&before<5)toast(`${m.n} entrou em ALERTA com esta notificação.`);
@@ -692,12 +692,22 @@ async function init(){
  let armed=false;$('#clearLocal').onclick=e=>{if(!armed){armed=true;e.target.textContent='Confirmar: apagar';setTimeout(()=>{armed=false;e.target.textContent='Apagar dados deste aparelho'},4000);return}armed=false;e.target.textContent='Apagar dados deste aparelho';S.local=[];store.set('local',[]);render();$('#dataMsg').textContent='Dados deste aparelho apagados.'};
  connectDB()}
 async function connectDB(){const sync=$('#sync');const set=(cls,t)=>{sync.className='sync '+cls;sync.lastElementChild.textContent=t};
- if(!window.claude||!claude.use){set('','Dados neste aparelho');return}
- let db=null;try{db=await claude.use('db')}catch(_){}
- if(!db){set('','Dados neste aparelho');return}
+ let db=null;if(window.claude&&claude.use){try{db=await claude.use('db')}catch(_){}}
+ if(!db){connectFirestore(set);return}
  const col=db.collection('notificacoes');S.db=col;set('','Conectando à base da turma…');
  const timer=setTimeout(()=>set('','Base da turma ainda não respondeu'),10000);
  try{col.orderBy('t','desc').limit(1000).onSnapshot(snap=>{clearTimeout(timer);S.shared=snap.docs.map(d=>clean(d.data(),d.id)).filter(Boolean);set('live',`Ao vivo · ${S.shared.length} da turma`);render()},()=>{clearTimeout(timer);S.db=null;set('','Dados neste aparelho')})}catch(_){clearTimeout(timer);S.db=null;set('','Dados neste aparelho')}}
+/* ---------- base compartilhada no Firebase (Firestore, via API REST) ---------- */
+const FS_URL='https://firestore.googleapis.com/v1/projects/vigima-75194/databases/(default)/documents/notificacoes';
+const FS_KEYS=['t','mc','b','d','s','sy','fx','dur','foco','vac','exa','at','src'];
+const fsEnc=v=>typeof v==='string'?{stringValue:v}:Array.isArray(v)?{arrayValue:{values:v.map(fsEnc)}}:{integerValue:String(Math.round(+v||0))};
+const fsDec=f=>f==null?null:'stringValue'in f?f.stringValue:'integerValue'in f?+f.integerValue:'doubleValue'in f?+f.doubleValue:'arrayValue'in f?(f.arrayValue.values||[]).map(fsDec):null;
+async function fsList(){const out=[];let tok='';for(let i=0;i<5;i++){const r=await fetch(`${FS_URL}?pageSize=300&orderBy=t%20desc${tok?'&pageToken='+encodeURIComponent(tok):''}`);if(!r.ok)throw new Error(r.status);const j=await r.json();for(const d of j.documents||[]){const o={};for(const k in d.fields||{})o[k]=fsDec(d.fields[k]);const c=clean(o,d.name.split('/').pop());if(c)out.push(c)}if(!j.nextPageToken)break;tok=j.nextPageToken}return out}
+function connectFirestore(set){
+ set('','Conectando à base compartilhada…');
+ const pull=async()=>{try{S.shared=await fsList();set('live',`Ao vivo · ${nf(S.shared.length)} notificações`);S.db=S.db||{add:async c=>{const fields={};for(const k of FS_KEYS)if(c[k]!=null)fields[k]=fsEnc(c[k]);const r=await fetch(FS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});if(!r.ok)throw new Error(r.status);const d=await r.json();const sc=clean(c,d.name.split('/').pop());if(sc)S.shared.push(sc);set('live',`Ao vivo · ${nf(S.shared.length)} notificações`)}};render();return true}catch(_){if(!S.db)set('','Dados neste aparelho');return false}};
+ pull().then(ok=>{if(ok)setInterval(()=>{if(!document.hidden)pull()},15000)});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.db)pull()})}
 init();
 }
 </script>
