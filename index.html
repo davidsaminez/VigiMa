@@ -461,7 +461,7 @@ footer{margin-top:24px;background:var(--panel)}
   <div class="filters no-print">
    <div class="seg" id="rDays" role="group" aria-label="Período"></div>
    <div class="seg" id="rDis" role="group" aria-label="Doença"></div>
-   <input type="search" id="rBusca" placeholder="Buscar por nome ou município…" aria-label="Buscar no relatório">
+   <input type="search" id="rBusca" placeholder="Buscar por nome, CPF ou município…" aria-label="Buscar no relatório">
   </div>
   <div class="actions no-print" style="margin:0 0 14px">
    <button class="btn" type="button" id="rReload">Atualizar dados</button>
@@ -845,10 +845,10 @@ async function relLoad(){const msg=$('#rMsg');msg.textContent='Carregando…';
  let pub,pes;try{[pub,pes]=await Promise.all([fsQuery('notificacoes',5000),fsQuery('pessoais',5000,R.token)])}
  catch(x){if(x.status===401||x.status===403){if(!pub){R.token=null;$('#relOut').hidden=true;$('#relLogin').hidden=false;$('#rErr').textContent=x.status===401?'A sessão expirou. Entre de novo.':'Acesso não autorizado.';return}}msg.textContent='Não foi possível carregar os dados. Tente "Atualizar dados".';return}
  const P={};for(const{id,o}of pes)P[id]=o;
- const rows=[];for(const{id,o}of pub){const c=clean(o,id);if(!c)continue;rows.push({...c,src:'compartilhada',...(P[id]||{nome:'',nasc:''})})}
+ const rows=[];for(const{id,o}of pub){const c=clean(o,id);if(!c)continue;const pp=P[id]||{};rows.push({...c,src:'compartilhada',nome:pp.nome||'',nasc:pp.nasc||'',cpf:pp.cpf||''})}
  R.rows=rows.sort((a,b)=>b.t-a.t);R.ids={pub:pub.map(x=>x.id),pes:pes.map(x=>x.id)};$('#relLogin').hidden=true;$('#relOut').hidden=false;
  msg.textContent=`Conectado como ${R.email} · dados carregados às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}.`;relRender()}
-function relFiltered(){const q=norm(R.q);return R.rows.filter(c=>(!R.days||c.t>=Date.now()-R.days*DAY)&&(R.dis<0||c.d===R.dis)&&(!q||norm(c.nome||'').includes(q)||norm(S.by[c.mc].n).includes(q)))}
+function relFiltered(){const q=norm(R.q);return R.rows.filter(c=>(!R.days||c.t>=Date.now()-R.days*DAY)&&(R.dis<0||c.d===R.dis)&&(!q||norm(c.nome||'').includes(q)||norm(S.by[c.mc].n).includes(q)||(c.cpf&&c.cpf.replace(/\D/g,'').includes(q.replace(/\D/g,''))&&/\d/.test(q))))}
 function relCount(list,keyFn,labels,colors){const n=labels.map(()=>0);for(const c of list)for(const k of [].concat(keyFn(c)))if(k!=null&&k>=0)n[k]++;return rowsHTML(labels.map((l,i)=>({name:l,k:i,act:'',v:n[i],n:`${nf(n[i])} · ${list.length?Math.round(n[i]/list.length*100):0}%`,col:colors?colors[i]:'var(--acc)'})).sort((a,b)=>b.v-a.v).filter(x=>x.v))||'<p class="mut">Sem dados.</p>'}
 function relRender(){const list=relFiltered();
  const ages=list.map(c=>ageOf(c.nasc)).filter(a=>a!=null),med=ages.length?Math.round(ages.reduce((a,b)=>a+b,0)/ages.length):'–';
@@ -861,10 +861,10 @@ function relRender(){const list=relFiltered();
  $('#rFx').innerHTML=relCount(list,c=>c.fx,FX);
  const mc={};for(const c of list)mc[c.mc]=(mc[c.mc]||0)+1;const top=Object.entries(mc).sort((a,b)=>b[1]-a[1]).slice(0,10);const mx=top.length?top[0][1]:1;
  $('#rMun').innerHTML=top.map(([k,n])=>`<div class="rowb"><span class="nm">${esc(S.by[k].n)}</span><span class="bar"><i style="width:${n/mx*100}%;background:var(--acc)"></i></span><span class="n">${nf(n)}</span></div>`).join('')||'<p class="mut">Sem dados.</p>';
- const H=['Data e hora','Nome','Nascimento','Idade','Município','Bairro ou zona','Suspeita','Gravidade','Sintomas','Dias','Atendimento médico','Foco de mosquito','Vacinação','Exame confirmou','Origem'];
- $('#rTab').innerHTML=`<thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${list.map(c=>{const r=relRow(c);return`<tr class="g${c.s}">${r.map((v,i)=>`<td${i===8?' class="sy"':''}>${esc(v)}</td>`).join('')}</tr>`}).join('')||`<tr><td colspan="${H.length}" class="mut">Nenhuma notificação com estes filtros.</td></tr>`}</tbody>`;
+ const H=['Data e hora','Nome','Nascimento','CPF','Idade','Município','Bairro ou zona','Suspeita','Gravidade','Sintomas','Dias','Atendimento médico','Foco de mosquito','Vacinação','Exame confirmou','Origem'];
+ $('#rTab').innerHTML=`<thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${list.map(c=>{const r=relRow(c);return`<tr class="g${c.s}">${r.map((v,i)=>`<td${i===9?' class="sy"':''}>${esc(v)}</td>`).join('')}</tr>`}).join('')||`<tr><td colspan="${H.length}" class="mut">Nenhuma notificação com estes filtros.</td></tr>`}</tbody>`;
  R.H=H;$('#rPrintSub').textContent=`${nf(list.length)} notificações · ${R.days?'últimos '+R.days+' dias':'todo o período'}${R.dis>=0?' · '+DSH[R.dis]:''} · gerado em ${new Date().toLocaleString('pt-BR')}`}
-function relRow(c){const m=S.by[c.mc],a=ageOf(c.nasc);return[fmt(c.t),c.nome||'(não informado)',fmtD(c.nasc),a==null?'':String(a),m.n,bNames(m)[c.b]||'',DIS[c.d],SEV[c.s-1],c.sy.map(i=>SYL[i]).join(', '),String(c.dur),ATL[c.at]||'',FOCO[c.foco],VAC[c.vac],EXA[c.exa],c.src]}
+function relRow(c){const m=S.by[c.mc],a=ageOf(c.nasc);return[fmt(c.t),c.nome||'(não informado)',fmtD(c.nasc),c.cpf||'',a==null?'':String(a),m.n,bNames(m)[c.b]||'',DIS[c.d],SEV[c.s-1],c.sy.map(i=>SYL[i]).join(', '),String(c.dur),ATL[c.at]||'',FOCO[c.foco],VAC[c.vac],EXA[c.exa],c.src]}
 async function relWipe(){if(!R.token)return;const n=(R.ids?.pub.length||0);
  const ok=prompt(`Isto apaga DEFINITIVAMENTE as ${n} notificações do banco, com nomes e datas de nascimento. Não dá para desfazer.\n\nBaixe a planilha antes, se precisar.\n\nPara confirmar, digite APAGAR:`);
  if((ok||'').trim().toUpperCase()!=='APAGAR'){$('#rMsg').textContent='Nada foi apagado.';return}

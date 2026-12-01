@@ -45,12 +45,15 @@ service cloud.firestore {
       allow update: if false;
     }
 
-    // Nome e data de nascimento: qualquer pessoa ENVIA junto com a notificação,
+    // Nome, data de nascimento e CPF (opcional): qualquer pessoa ENVIA junto com a notificação,
     // mas só a conta da equipe LÊ ou APAGA.
     match /pessoais/{id} {
       allow read, delete: if isAdmin();
-      allow create: if request.resource.data.keys().hasOnly(['nome','nasc','t'])
+      allow create: if request.resource.data.keys().hasOnly(['nome','nasc','t','cpf'])
                     && request.resource.data.keys().hasAll(['nome','nasc','t'])
+                    && (!('cpf' in request.resource.data)
+                        || (request.resource.data.cpf is string
+                            && request.resource.data.cpf.matches('^[0-9]{3}[.][0-9]{3}[.][0-9]{3}-[0-9]{2}$')))
                     && request.resource.data.nome is string
                     && request.resource.data.nome.size() >= 3
                     && request.resource.data.nome.size() <= 120
